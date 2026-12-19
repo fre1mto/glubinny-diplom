@@ -4,6 +4,17 @@ window.VN_USER = {
     const choices = document.getElementById("choices");
     let touchedDialog = false;
 
+    // Не сбрасываем прохождение, если игрок случайно нажал на перезапуск.
+    document.getElementById("btnRestart").addEventListener("click", (event) => {
+      const message = document.documentElement.lang === "en"
+        ? "Start a new game? Your current progress will be lost."
+        : "Начать новую игру? Текущий прогресс будет потерян.";
+      if (!window.confirm(message)) {
+        event.preventDefault();
+        event.stopImmediatePropagation();
+      }
+    }, true);
+
     document.addEventListener("pointerdown", (event) => {
       if (event.isPrimary) {
         touchedDialog = event.pointerType === "touch" && dialog.contains(event.target);
