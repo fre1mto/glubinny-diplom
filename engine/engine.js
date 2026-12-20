@@ -179,7 +179,8 @@ const UI_I18N = {
     engineTab: "About engine",
     infoTabs: "Information sections",
     stats: "Stats",
-    restart: "Restart story",
+    restart: "Start the story over",
+    restartHint: "Return to the first scene and clear saved progress",
     next: "Next",
     choices: "Choices",
     game: "Game",
@@ -233,7 +234,8 @@ const UI_I18N = {
     engineTab: "О движке",
     infoTabs: "Разделы информации",
     stats: "Статистика",
-    restart: "Перезапустить историю",
+    restart: "Начать историю заново",
+    restartHint: "Вернуться к первой сцене и сбросить сохранение",
     next: "Далее",
     choices: "Выбор",
     game: "Игра",
@@ -319,7 +321,10 @@ function applyUiLanguage() {
   if (btnStats) btnStats.setAttribute("aria-label", t("stats"));
 
   var btnRestart = document.getElementById("btnRestart");
-  if (btnRestart) btnRestart.setAttribute("aria-label", t("restart"));
+  if (btnRestart) {
+    btnRestart.setAttribute("aria-label", t("restart"));
+    btnRestart.title = t("restartHint");
+  }
 
   var dialog = document.getElementById("dialog");
   if (dialog) dialog.setAttribute("aria-label", t("next"));
