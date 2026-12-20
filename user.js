@@ -1,5 +1,50 @@
 window.VN_USER = {
   init() {
+    // Ночная подсветка действует только на фон и портрет, не затрагивая диалоги.
+    const light = document.createElement("div");
+    light.innerHTML = `
+      <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+          <filter id="reef-night" color-interpolation-filters="sRGB" x="0%" y="0%" width="100%" height="100%">
+            <!-- Выделяем воду по преобладанию синего. Тёплые лампы остаются видимыми. -->
+            <feColorMatrix in="SourceGraphic" result="water" values="
+              0 0 0 0 0
+              0 0 0 0 0
+              0 0 0 0 0
+              -3 0 3 0 0.12"/>
+            <feColorMatrix in="SourceGraphic" result="room" values="
+              .78 0 0 0 0
+              0 .82 0 0 0
+              0 0 .9 0 0
+              0 0 0 1 0"/>
+            <feColorMatrix in="SourceGraphic" result="deep" values="
+              .13 0 0 0 0
+              0 .21 0 0 .015
+              0 0 .34 0 .04
+              0 0 0 1 0"/>
+            <feComposite in="deep" in2="water" operator="in" result="sea"/>
+            <feComposite in="sea" in2="room" operator="over"/>
+          </filter>
+          <filter id="reef-cool" color-interpolation-filters="sRGB">
+            <feColorMatrix values="
+              .65 .12 .06 0 0
+              .04 .86 .05 0 .005
+              .12 .08 .86 0 .02
+              0 0 0 1 0"/>
+          </filter>
+        </defs>
+      </svg>
+      <style>
+        #bgLayer:is([src$="/classroom.webp"], [src$="/control.webp"], [src$="/corridor.webp"],
+          [src$="/lab.webp"], [src$="/reserve.webp"], [src$="/dock.webp"], [src$="/observatory.webp"]) {
+          filter: url(#reef-night);
+        }
+        #bgLayer:not([src$="/hearing.webp"]):not([src$="/cafe.webp"]) ~ #charFrame {
+          filter: url(#reef-cool);
+        }
+      </style>`;
+    document.body.appendChild(light);
+
     const dialog = document.getElementById("dialog");
     const choices = document.getElementById("choices");
     let touchedDialog = false;
