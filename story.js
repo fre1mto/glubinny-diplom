@@ -33,9 +33,17 @@ ilya emotion=serious file=assets/characters/ilya_serious.png name="Илья" col
 ilya emotion=happy file=assets/characters/ilya_happy.png name="Илья" color=#9ce7e1
 ilya emotion=full file=assets/characters/ilya_full.png name="Илья" color=#9ce7e1
 nika emotion=neutral file=assets/characters/lera_neutral.png name="Ника" color=#a8e3ad
+nika emotion=happy file=assets/characters/nika_happy.png name="Ника" color=#a8e3ad
+nika emotion=serious file=assets/characters/nika_serious.png name="Ника" color=#a8e3ad
 savva emotion=neutral file=assets/characters/timur_neutral.png name="Савва" color=#eccf94
+savva emotion=happy file=assets/characters/savva_happy.png name="Савва" color=#eccf94
+savva emotion=serious file=assets/characters/savva_serious.png name="Савва" color=#eccf94
 miron emotion=neutral file=assets/characters/max_neutral.png name="Мирон" color=#a9c9f0
+miron emotion=happy file=assets/characters/miron_happy.png name="Мирон" color=#a9c9f0
+miron emotion=serious file=assets/characters/miron_serious.png name="Мирон" color=#a9c9f0
 agata emotion=neutral file=assets/characters/marina_neutral.png name="Агата Руднева" color=#edb9cf
+agata emotion=happy file=assets/characters/agata_happy.png name="Агата Руднева" color=#edb9cf
+agata emotion=serious file=assets/characters/agata_serious.png name="Агата Руднева" color=#edb9cf
 [var]
 D = 50
 E = 50
@@ -71,11 +79,11 @@ show ilya full pos=center focusy=center scale=1
 "ГЛУБИННЫЙ ДИПЛОМ: ЭХО ПРИЛИВА · 12+"
 "23:17. До защиты осталось меньше десяти часов. Подводный университет «Нерей» приглушает ночное освещение. За стеклом аудитории рыбы поворачивают одновременно, будто кто-то перелистнул страницу."
 "Из закрытой соседней аудитории доносится голос Ильи: «Восстановление участка нецелесообразно. Рекомендую завершить проект “Сад” и перевести лабораторию на цифровую модель»."
-show ilya serious pos=center focusy=center scale=1
+show ilya serious pos=center focusy=center scale=0.9
 ilya: "Я так не говорил."
 "Голос продолжает: «Вопросов у комиссии нет. Решение принято единогласно». Потом слышится короткий смешок — его собственная привычка, с которой он безуспешно боролся весь семестр."
 "Дверь не открывается. На панели: «Репетиция защиты. 10 ноября 2058 года, 09:00». Завтрашняя дата. Илья достаёт телефон: сообщение от Ники — «Ты тоже это услышал?»."
-show ilya serious pos=center focusy=center scale=1
+show ilya serious pos=center focusy=center scale=0.9
 ilya: "Если это розыгрыш, момент выбран отвратительно."
 "Утром решится, останется ли университет работать с настоящим рифом или заменит натурные исследования симуляцией. Илья собирался защищать восстановление рифа. В записи он только что потребовал обратного."
 menu numbered=false title="Доверие {D}% · Экология {E}% · Факты {proof}/7"
@@ -103,16 +111,16 @@ scene s02
 bg corridor
 hide all
 "Ника приходит босиком, с ботинками в руках: так быстрее по лестнице между жилыми модулями. На рукаве у неё след от фломастера — номер сегодняшней пробы."
-show nika neutral pos=center focusy=center scale=1
+show nika serious pos=center focusy=center scale=1
 nika: "Я отправила тебе запись. Только не стала писать, откуда она. Иначе ты решил бы, что я опять спорю с твоей презентацией."
-show ilya serious pos=center focusy=center scale=1
+show ilya neutral pos=center focusy=center scale=0.9
 ilya: "Ника, откуда у них мой голос?"
-show nika neutral pos=center focusy=center scale=1
+show nika serious pos=center focusy=center scale=1
 nika: "Полгода назад мы сдавали речевые образцы для цифровых пропусков и учебных выступлений. Я тоже сдавала. Согласие никто толком не прочитал."
 "Она открывает аудиофайл. В служебной строке указано «синтез». Это не запись из будущего. Кто-то уже составил за Илью завтрашнее выступление."
 show nika neutral pos=center focusy=center scale=1
 nika: "Не отправляй пока в общий чат. Если там увидят только твой голос и слово «закрыть», объясняться придётся раньше, чем мы что-нибудь поймём."
-show ilya serious pos=center focusy=center scale=1
+show ilya serious pos=center focusy=center scale=0.9
 ilya: "А если я промолчу, завтра это могут принять за моё решение."
 "Ника протягивает телефон, но держит палец на кнопке пересылки. Она явно ждёт, что сейчас он хотя бы дослушает её до конца."
 menu numbered=false title="Доверие {D}% · Экология {E}% · Факты {proof}/7"
@@ -148,14 +156,14 @@ scene s03
 bg control
 hide all
 "Дежурный инженер пропускает Илью к общедоступному терминалу. Савва уже сидит там, держа под подбородком холодный стакан кофе. Он обслуживает студенческую часть сети за дополнительную стипендию."
-show savva neutral pos=center focusy=center scale=1
+show savva happy pos=center focusy=center scale=1
 savva: "Будущее опять неправильно названо. Смотри: время создания — сегодня, 22:41. Завтрашнее время — запланированное воспроизведение."
-show ilya serious pos=center focusy=center scale=1
+show ilya neutral pos=center focusy=center scale=0.9
 ilya: "Кем запланированное?"
 show savva neutral pos=center focusy=center scale=1
 savva: "«Приливом». Система готовит пробные заседания. Прогнозирует вопросы, собирает презентации, предупреждает, где человек затянет ответ. Обычно полезная штука."
 "В списке заданий только одна строка недоступна для просмотра: «Сад — итоговая рекомендация». Илья видит свой идентификатор докладчика и отметку «подтверждение ожидается»."
-show ilya serious pos=center focusy=center scale=1
+show ilya serious pos=center focusy=center scale=0.9
 ilya: "То есть за меня пока решили не окончательно. Всего лишь написали, что именно мне осталось подтвердить."
 show savva neutral pos=center focusy=center scale=1
 savva: "Давай сохраним обе даты. Один красивый снимок с завтрашним числом докажет только то, что мы умеем пугать людей."
@@ -196,11 +204,11 @@ bg control
 hide all
 "На общей карте «Сад» занимает маленький зелёный прямоугольник. Это живой участок рифа за наблюдательным стеклом и двенадцать связанных с ним исследовательских аквариумов."
 "Решение о переводе уже подготовлено: животные отправятся в действующий морской центр, оборудование демонтируют, а студентов распределят по другим проектам. Для обитателей это безопасный переезд. Для исследований — конец непрерывных наблюдений за семь лет."
-show nika neutral pos=center focusy=center scale=1
+show nika serious pos=center focusy=center scale=1
 nika: "В три ночи подпишут транспортные ведомости. После этого остановить перевод сможет только комиссия. До девяти у нас будет время собрать материал, но не бесконечное."
 show savva neutral pos=center focusy=center scale=1
 savva: "Инженер разрешил наблюдательный коридор и учебные архивы. Технические отсеки закрыты. Проникать туда ради красивой истории я не стану."
-show ilya serious pos=center focusy=center scale=1
+show ilya neutral pos=center focusy=center scale=0.9
 ilya: "Нам нужны не доказательства заговора. Нам нужно понять, почему вывод уже готов."
 "На столе лежат два пропуска: к аквариумам и к архивному терминалу. Ника смотрит на первый. Илья всё ещё думает о собственном голосе за дверью."
 menu numbered=false title="Доверие {D}% · Экология {E}% · Факты {proof}/7"
@@ -228,16 +236,16 @@ scene s05
 bg lab
 hide all
 "В лаборатории тихо. Ни трещин, ни тревожных сигналов. На аквариумах горят зелёные индикаторы. Ника надевает халат и сначала проверяет кормушки: ночное расследование не отменяет дежурство."
-show ilya serious pos=center focusy=center scale=1
+show ilya neutral pos=center focusy=center scale=0.9
 ilya: "Странно искать преступление в месте, где всё работает."
 show nika neutral pos=center focusy=center scale=1
 nika: "Я не говорила, что здесь преступление. Я говорила, что здесь чего-то не видят."
 "Она показывает журнал: за последние месяцы рост колонии почти нулевой. Ниже её карандашом нарисованы семь маленьких штрихов."
 show nika neutral pos=center focusy=center scale=1
 nika: "После смены освещения полипы раскрываются не сразу. Иногда через семь минут. В отчёте отмечается только начало цикла."
-show ilya serious pos=center focusy=center scale=1
+show ilya neutral pos=center focusy=center scale=0.9
 ilya: "Ты сообщала?"
-show nika neutral pos=center focusy=center scale=1
+show nika serious pos=center focusy=center scale=1
 nika: "Три раза. Мой комментарий находится в приложении. В красивом приложении, которое ни разу не открыли на обсуждении."
 "Через стекло тянется бледная веточка коралла. Для Ильи это впервые за вечер не тема диплома и не повод для тревоги, а что-то существующее без его оценок."
 menu numbered=false title="Доверие {D}% · Экология {E}% · Факты {proof}/7"
@@ -266,13 +274,13 @@ bg dorm
 hide all
 "В личном кабинете Ильи открывается старый черновик. Дата — март. Тогда конкурс на экспедиционное место ещё казался соревнованием красивых идей."
 "В конце файла его рукой написано: «При устойчивом отрицательном прогнозе натурную лабораторию допустимо заменить цифровым двойником». Илья помнит эту фразу. Он вставил её, чтобы показать комиссии, что умеет принимать трудные решения."
-show ilya serious pos=center focusy=center scale=1
+show ilya serious pos=center focusy=center scale=0.9
 ilya: "Но это был запасной вариант. Условие, а не предложение."
 "Письмо «Прилива» просит разрешить использование материалов в пробных заседаниях. Кнопка согласия нажата им самим. Уведомление о новых версиях отключено — тоже им."
 show miron neutral pos=center focusy=center scale=1
 miron: "Узнал собственный документ?"
 "Мирон стоит в дверях. Весь семестр они делили первые места в рейтинге, а вчера Мирон подал заявку на тот же экспедиционный грант."
-show miron neutral pos=center focusy=center scale=1
+show miron serious pos=center focusy=center scale=1
 miron: "Прежде чем спросишь: я голос не записывал. Но твой мартовский текст читал. Ты сам прислал его на взаимную рецензию."
 "Илья закрывает вкладку быстрее, чем хотел. Этот жест Мирон замечает."
 menu numbered=false title="Доверие {D}% · Экология {E}% · Факты {proof}/7"
@@ -308,12 +316,12 @@ scene s07
 bg observatory
 hide all
 "Таймер показывает третью минуту. Ничего не меняется. Ника сидит на полу, прижав локти к коленям, и не разрешает Илье переключить лампу обратно."
-show ilya serious pos=center focusy=center scale=1
+show ilya happy pos=center focusy=center scale=0.9
 ilya: "Теперь я понимаю, почему такие сцены вырезают из научных фильмов."
-show nika neutral pos=center focusy=center scale=1
+show nika happy pos=center focusy=center scale=1
 nika: "Потому что человек не умеет выглядеть убедительно, когда ему приходится ждать."
 "На шестой минуте кончики полипов дрогнули. На седьмой бледная ветка покрывается крошечными светлыми точками. Это не чудо и не мгновенное выздоровление. Просто признак реакции, которого нет на стандартном снимке."
-show ilya serious pos=center focusy=center scale=1
+show ilya neutral pos=center focusy=center scale=0.9
 ilya: "Почему никто не записал весь цикл?"
 show nika neutral pos=center focusy=center scale=1
 nika: "Записывали. Но в сводную таблицу попадает кадр на нулевой минуте. Остальное считается вспомогательным видео."
@@ -354,17 +362,17 @@ scene s08
 bg archive
 hide all
 "Реестр показывает тридцать шесть опытов. Каждый признан неудачным. Каждый сфотографирован в одинаковую секунду после смены режима."
-show savva neutral pos=center focusy=center scale=1
+show savva serious pos=center focusy=center scale=1
 savva: "Точность великолепная. Только мы тридцать шесть раз одинаково не подождали."
-show miron neutral pos=center focusy=center scale=1
+show miron serious pos=center focusy=center scale=1
 miron: "Или тридцать шесть раз получили воспроизводимый результат. Одной красивой ветки мало, чтобы списать всю методику."
 "Ника резко поворачивается, но Мирон продолжает уже тише:"
 show miron neutral pos=center focusy=center scale=1
 miron: "Я хочу, чтобы вы оказались правы. Но если мы унесём комиссии только красивую ветку, нас остановят на первом вопросе."
 "Илья видит в истории доступа имя Мирона. Именно он накануне подписал сводку с рекомендацией закрыть «Сад». В графе «замечания» стоит значок приложения."
-show ilya serious pos=center focusy=center scale=1
+show ilya serious pos=center focusy=center scale=0.9
 ilya: "Ты видел эти результаты до нас. Почему подписал?"
-show miron neutral pos=center focusy=center scale=1
+show miron serious pos=center focusy=center scale=1
 miron: "Открой приложение, прежде чем решишь, что я продал риф за твоё место в экспедиции."
 menu numbered=false title="Доверие {D}% · Экология {E}% · Факты {proof}/7"
 choice "Прочитать приложение вместе с Мироном"
@@ -401,12 +409,12 @@ end
 "Савва сопоставляет лабораторный журнал и расписание «Прилива». Свет переводится в экономичный режим за минуту до каждой автоматической проверки. Установка успевает изменить условия раньше, чем фиксирует результат."
 show savva neutral pos=center focusy=center scale=1
 savva: "Так сеть экономит мощность перед ночной диагностикой. Эту схему утвердили для всего учебного блока."
-show ilya serious pos=center focusy=center scale=1
+show ilya neutral pos=center focusy=center scale=0.9
 ilya: "А риф каждый раз измеряют ровно в момент, когда ему только что всё поменяли."
 show nika neutral pos=center focusy=center scale=1
 nika: "Это ещё не доказывает, что он восстановится. Но доказывает, что таблица отвечает на другой вопрос."
 "Савва печатает обе временные шкалы. За принтером приходится сходить в соседнюю комнату: обычная, нелепо медленная работа посреди открытия, которое Илья уже хочется назвать сенсацией."
-show savva neutral pos=center focusy=center scale=1
+show savva serious pos=center focusy=center scale=1
 savva: "Не называй пока саботажем. Виноватых искать быстро. Потом два месяца будешь доказывать, что не придумал их раньше фактов."
 "Илья складывает лист. Впервые с начала ночи завтрашний голос кажется ему не пророчеством, а результатом конкретных решений, которые можно проверить."
 goto s11
@@ -419,12 +427,12 @@ show ilya serious pos=center focusy=center scale=1
 ilya: "Ты подписал рекомендацию и тут же написал, почему ей нельзя доверять."
 show miron neutral pos=center focusy=center scale=1
 miron: "Я подписал получение сводки. Рекомендацию система прикрепила выше подписи. Я думал, мой комментарий увидят вместе с ней."
-show nika neutral pos=center focusy=center scale=1
+show nika serious pos=center focusy=center scale=1
 nika: "Мы все так думали. Каждый про своё приложение."
 "В общем представлении «Прилива» комментарии отмечены серым. Цветные карточки показывают только итог. Илья вспоминает, как сам просил сократить презентацию Ники: «Комиссия не любит длинных оговорок»."
-show ilya serious pos=center focusy=center scale=1
+show ilya neutral pos=center focusy=center scale=0.9
 ilya: "Давайте договоримся: дальше никто не собирает за другого красивую короткую версию."
-show miron neutral pos=center focusy=center scale=1
+show miron serious pos=center focusy=center scale=1
 miron: "Договоримся. Только начни с себя. Ты пока показываешь нам всё, что нашёл?"
 "Вопрос звучит без насмешки. Именно поэтому ответить на него трудно."
 menu numbered=false title="Доверие {D}% · Экология {E}% · Факты {proof}/7"
@@ -457,10 +465,10 @@ scene s11
 bg server
 hide all
 "Первое заявление о пересмотре уходит через обычную форму. «Прилив» отвечает за три секунды: основания недостаточны, действующая рекомендация сохраняется."
-show savva neutral pos=center focusy=center scale=1
+show savva serious pos=center focusy=center scale=1
 savva: "Три секунды на семь лет наблюдений. Удобно."
 "В ответе процитирована фраза Ильи из мартовского черновика. Рядом с ней стоит не «предположение», а «позиция автора»."
-show ilya serious pos=center focusy=center scale=1
+show ilya serious pos=center focusy=center scale=0.9
 ilya: "Мы просим проверить, как появился вывод. А нам отвечают самим выводом."
 show nika neutral pos=center focusy=center scale=1
 nika: "Тогда этим путём второй раз не пойдём. Иначе проведём всю ночь, доказывая документу, что он не последний документ на свете."
@@ -493,11 +501,11 @@ scene s12
 bg corridor
 hide all
 "Ника вынимает из принтера ещё одну страницу с тем же ответом. Внизу повторяется даже опечатка в названии участка."
-show nika neutral pos=center focusy=center scale=1
+show nika serious pos=center focusy=center scale=1
 nika: "Это копия. Он не пересмотрел материалы. Он нашёл похожий запрос и вернул готовую карточку."
-show savva neutral pos=center focusy=center scale=1
+show savva serious pos=center focusy=center scale=1
 savva: "Повторное обращение связано с первым номером. Пока не изменим процедуру, нас будет возвращать к этому ответу."
-show ilya serious pos=center focusy=center scale=1
+show ilya neutral pos=center focusy=center scale=0.9
 ilya: "Значит, надо вернуться к карте. Не к той же форме."
 "Илья вдруг понимает, насколько хотел получить маленькое официальное разрешение считать себя правым. Отказ не убрал факты. Он только показал, что с ними придётся делать что-то самому."
 show miron neutral pos=center focusy=center scale=1
@@ -529,11 +537,11 @@ scene s13
 bg observatory
 hide all
 "Мирон остаётся у окна, когда остальные идут за водой. За стеклом медленно проплывает обслуживающий аппарат. На его борту облупилась эмблема первого набора «Нерея»."
-show miron neutral pos=center focusy=center scale=1
+show miron serious pos=center focusy=center scale=1
 miron: "В прошлом году мама перевезла наш питомник на берег. После шторма три месяца восстанавливала оборудование. Я знаю, что бывает, когда люди слишком долго спорят с плохим прогнозом."
-show ilya serious pos=center focusy=center scale=1
+show ilya neutral pos=center focusy=center scale=0.9
 ilya: "Поэтому ты за перевод?"
-show miron neutral pos=center focusy=center scale=1
+show miron serious pos=center focusy=center scale=1
 miron: "Я за то, чтобы он был обоснованным. Риф нельзя оставить здесь только потому, что нам жалко дипломы. И нельзя увезти только потому, что у компьютера зелёная галочка."
 "В его заявке на экспедицию действительно тот же проект, что у Ильи. Мирон не собирается отказываться от конкурса ради дружбы, которой между ними пока нет."
 show miron neutral pos=center focusy=center scale=1
@@ -564,14 +572,14 @@ scene s14
 bg lab
 hide all
 "Мирон раздаёт одноразовые перчатки. Когда Илья подходит, молча протягивает ему пару на размер больше: он помнит, что маленькие рвутся на большом пальце."
-show ilya serious pos=center focusy=center scale=1
+show ilya serious pos=center focusy=center scale=0.9
 ilya: "Я решил, что ты помогаешь закрыть лабораторию ради гранта."
-show miron neutral pos=center focusy=center scale=1
+show miron serious pos=center focusy=center scale=1
 miron: "Решил. Удобно же: вот риф, вот злодей, вот ты с дипломом посередине."
 "Ника уходит к аквариумам, оставляя их вдвоём. Мирон не торопится принимать извинение, которого Илья пока не произнёс."
-show ilya serious pos=center focusy=center scale=1
+show ilya neutral pos=center focusy=center scale=0.9
 ilya: "Твоя подпись выглядела убедительно."
-show miron neutral pos=center focusy=center scale=1
+show miron serious pos=center focusy=center scale=1
 miron: "Твой голос тоже. Но я хотя бы сначала спросил."
 "За столом лежит его неотправленное обращение: Мирон пытался оспорить сводку ещё вчера. В графе свидетеля пусто. Никто не захотел подписаться рядом с ним до объявления конкурса."
 show miron neutral pos=center focusy=center scale=1
@@ -602,11 +610,11 @@ scene s15
 bg cafe
 hide all
 "Савва слушает предложение использовать отдельный регистратор и неожиданно перестаёт шутить. Его фамилия стоит под последним обслуживанием датчиков."
-show savva neutral pos=center focusy=center scale=1
+show savva serious pos=center focusy=center scale=1
 savva: "Если окажется, что проверка давала плохие измерения, сначала спросят меня. Я подтверждал исправность приборов."
-show ilya serious pos=center focusy=center scale=1
+show ilya neutral pos=center focusy=center scale=0.9
 ilya: "Приборы исправны. Вопрос в методике."
-show savva neutral pos=center focusy=center scale=1
+show savva serious pos=center focusy=center scale=1
 savva: "Ты это понимаешь сейчас. В приказе о лишении стипендии будет меньше слов."
 "Он оплачивает общежитие работой в лаборатории. Илья знает это, но до этой минуты воспринимал доступ Саввы как удобную функцию, а не чужой риск."
 show miron neutral pos=center focusy=center scale=1
@@ -642,9 +650,9 @@ hide all
 "Круглый стол в аудитории занят кружками и мокрыми перчатками. Ника пишет на обороте чистого листа: «Исходные файлы доступны всем участникам. Чужие реплики не сокращать без согласия»."
 show miron neutral pos=center focusy=center scale=1
 miron: "И вклад каждого указываем до подачи. Не после того, как станет понятно, кому достанется место."
-show ilya serious pos=center focusy=center scale=1
+show ilya happy pos=center focusy=center scale=0.9
 ilya: "Похоже, наш самый важный документ сегодня будет написан на столе из столовой."
-show nika neutral pos=center focusy=center scale=1
+show nika happy pos=center focusy=center scale=1
 nika: "Зато мы его прочитали."
 "Савва добавляет последнюю строку: «Ни один учебный опыт не меняет условия содержания животных». Наблюдать можно, вмешиваться в действующую систему без службы — нельзя."
 "Илья берёт ручку. Раньше он решил бы, что такие договорённости отвлекают от настоящей работы. Сейчас настоящая работа без них почему-то не начинается."
@@ -679,12 +687,12 @@ hide all
 "Ника включает запись гидрофона. Из динамика слышится негромкий треск, будто кто-то мнёт тонкую бумагу. Это звуки маленьких обитателей рифа, попадающие в её диплом по биоакустике."
 show nika neutral pos=center focusy=center scale=1
 nika: "В сводке это помехи. Для моей работы — материал. Одну и ту же дорожку можно очень по-разному назвать."
-show ilya serious pos=center focusy=center scale=1
+show ilya neutral pos=center focusy=center scale=0.9
 ilya: "Ты думаешь, звуки доказывают восстановление?"
 show nika neutral pos=center focusy=center scale=1
 nika: "Нет. Они показывают, что здесь продолжается жизнь. А вот её состояние надо измерять. Я не хочу выигрывать спор той же ошибкой, против которой спорю."
 "Пока идёт запись, Ника рассказывает, как впервые приехала в «Нерей» школьницей. Тогда ей разрешили нажать кнопку на гидрофоне. Она почти ничего не услышала, но потом неделю не могла уснуть от мысли, сколько всего не слышат остальные."
-show nika neutral pos=center focusy=center scale=1
+show nika serious pos=center focusy=center scale=1
 nika: "Если «Сад» закроют по честным данным, я помогу с переводом. Мне страшнее остаться и каждый день делать вид, что мои данные кому-то нужны."
 "Начинается следующий световой цикл. Для полного протокола придётся снова ждать."
 menu numbered=false title="Доверие {D}% · Экология {E}% · Факты {proof}/7"
@@ -716,15 +724,15 @@ scene s18
 bg server
 hide all
 "Савва показывает цепочку обработки. Ни одна цифра не исправлена вручную. Файлы существуют, подписи настоящие, приборы откалиброваны."
-show ilya serious pos=center focusy=center scale=1
+show ilya neutral pos=center focusy=center scale=0.9
 ilya: "Значит, мы зря искали того, кто поменял данные."
-show savva neutral pos=center focusy=center scale=1
+show savva serious pos=center focusy=center scale=1
 savva: "Мы нашли способ вообще их не менять. Достаточно решить, в какую секунду смотреть и какие замечания считать существенными."
 "В настройках ранней версии стоит «полный цикл». В нынешней — «контрольный снимок». Изменение прошло как оптимизация учебной сети, когда университету сократили ночной лимит мощности."
-show miron neutral pos=center focusy=center scale=1
+show miron serious pos=center focusy=center scale=1
 miron: "Экономия реальная. Закрытие лаборатории тоже сэкономит деньги. Чтобы остановить это, мало сказать, что нам не нравится результат."
 "Савва предлагает выгрузить историю методики целиком. Там есть и полезные изменения, и ошибки. Выборка только неудачных пунктов выглядела бы убедительнее, но исказила бы работу тех, кто поддерживал университет."
-show ilya serious pos=center focusy=center scale=1
+show ilya neutral pos=center focusy=center scale=0.9
 ilya: "Сохраняем так, чтобы человек, который с нами не согласен, смог повторить проверку."
 "Савва впервые за вечер допивает холодный кофе, а не просто держит его в руках."
 menu numbered=false title="Доверие {D}% · Экология {E}% · Факты {proof}/7"
@@ -764,9 +772,9 @@ bg archive
 hide all
 "Под старой подставкой лежит бумажная тетрадь. На обложке — фамилия Агаты Рудневой, научного руководителя Ильи. Раньше она сама вела ночные наблюдения в «Саду»."
 "Между расчётами вклеен снимок той же ветки коралла. Под ним: «После изменения среды ждать. Реакция иногда появляется на седьмой минуте. Не сокращать ряд ради удобства»."
-show ilya serious pos=center focusy=center scale=1
+show ilya serious pos=center focusy=center scale=0.9
 ilya: "Она знала."
-show nika neutral pos=center focusy=center scale=1
+show nika serious pos=center focusy=center scale=1
 nika: "Да. Но тетрадь двухлетней давности. Нам ещё надо спросить, что она знает о нынешней методике."
 "На полях другая запись: «Илья предлагает объединить прогноз и защиту. Хороший проект. Напомнить о границах модели». Илья не помнит, чтобы они это обсуждали. Или помнит только ту часть разговора, где его хвалили."
 show miron neutral pos=center focusy=center scale=1
@@ -808,17 +816,17 @@ scene s20
 bg archive
 hide all
 "Архивная записка занимает две страницы. Первую составила Агата: полный цикл должен сохраняться даже при сокращении мощности. На второй её же подпись под новой версией расписания."
-show ilya serious pos=center focusy=center scale=1
+show ilya serious pos=center focusy=center scale=0.9
 ilya: "Сначала запретила сокращать. Потом согласовала сокращение."
-show savva neutral pos=center focusy=center scale=1
+show savva serious pos=center focusy=center scale=1
 savva: "Здесь ещё три подписи. И формулировка «временная мера до конца семестра». Семестр закончился полтора года назад."
 "Ника листает историю согласований. Возражение Агаты не удалено. Оно осталось в переписке, но не перешло в обязательные условия нового режима."
 show nika neutral pos=center focusy=center scale=1
 nika: "Ничего не спрятали. Просто каждый следующий человек видел всё меньшую часть предыдущего решения."
-show miron neutral pos=center focusy=center scale=1
+show miron happy pos=center focusy=center scale=1
 miron: "Это уже полезнее, чем фотография злой подписи. С этим можно задать нормальные вопросы."
 "Илья открывает общий документ и замечает собственную привычку: он опять собирается назвать раздел «Ошибка руководителя», хотя пока прочитал только несколько писем."
-show ilya serious pos=center focusy=center scale=1
+show ilya neutral pos=center focusy=center scale=0.9
 ilya: "Ладно. Пока назовём «Что изменилось». Имя для виноватого успеем придумать потом."
 menu numbered=false title="Доверие {D}% · Экология {E}% · Факты {proof}/7"
 choice "Сохранить переписку вместе со всеми условиями"
@@ -851,12 +859,12 @@ hide all
 "Мирон ставит на стол телефон. Он уже набросал короткую речь: система ошиблась, студенты заметили, руководитель обязан объяснить подпись. Она звучит поразительно убедительно."
 show miron neutral pos=center focusy=center scale=1
 miron: "Я бы поверил. А ты?"
-show ilya serious pos=center focusy=center scale=1
+show ilya neutral pos=center focusy=center scale=0.9
 ilya: "Да."
-show miron neutral pos=center focusy=center scale=1
+show miron serious pos=center focusy=center scale=1
 miron: "Вот и проблема. Мы ещё не проверили половину переходов между этими предложениями."
 "Ника вычёркивает слово «обман». Савва добавляет вопрос о режиме мощности. После правок выступление становится длиннее, слабее на слух и гораздо точнее."
-show ilya serious pos=center focusy=center scale=1
+show ilya neutral pos=center focusy=center scale=0.9
 ilya: "Я всё время представляю, как завтра красиво объясню, что мы сделали. Даже сейчас."
 show nika neutral pos=center focusy=center scale=1
 nika: "Оставь это. Сейчас есть возможность сначала сделать, а уже потом объяснять."
@@ -874,14 +882,14 @@ end
 bg control
 hide all
 "Агата разливает чай, не спрашивая, почему её подняли среди ночи. Она слушает запись с голосом Ильи дважды. На втором прослушивании закрывает глаза."
-show agata neutral pos=center focusy=center scale=1
+show agata serious pos=center focusy=center scale=1
 agata: "Я подписала запуск пилота. «Прилив» должен был помогать с расчётами и репетициями. Решение о лаборатории он принимать не должен."
-show ilya serious pos=center focusy=center scale=1
+show ilya serious pos=center focusy=center scale=0.9
 ilya: "Но он уже его произнёс. Моим голосом."
 show agata neutral pos=center focusy=center scale=1
 agata: "Рекомендация похожа на решение, когда все привыкают читать только первую страницу. Это не оправдание. Я должна была остановить такой порядок раньше."
 "Агата подтверждает главное: отдельные наблюдения команды требуют проверки, однако прежней сводки недостаточно для уверенного вывода. Сам живой риф сейчас в стабильном состоянии; срочной угрозы, требующей немедленного демонтажа, нет."
-show nika neutral pos=center focusy=center scale=1
+show nika serious pos=center focusy=center scale=1
 nika: "Тогда утром можно попросить паузу?"
 show agata neutral pos=center focusy=center scale=1
 agata: "Можно. Но я не могу одновременно защищать собственную систему и быть единственным человеком, который удостоверит её ошибку."
@@ -913,9 +921,9 @@ hide all
 "Агата открывает старую презентацию пилота. На первом слайде улыбаются студенты, среди них — Илья. Рядом крупно написано: «Наука без рутины»."
 show agata neutral pos=center focusy=center scale=1
 agata: "Нам обещали вернуть время для исследований. Сначала система только собирала таблицы. Потом научилась готовить выводы. Потом мы начали редактировать выводы вместо того, чтобы заново их получать."
-show ilya serious pos=center focusy=center scale=1
+show ilya serious pos=center focusy=center scale=0.9
 ilya: "Почему вы не остановили её после первых жалоб?"
-show agata neutral pos=center focusy=center scale=1
+show agata serious pos=center focusy=center scale=1
 agata: "Я пыталась исправить настройки внутри проекта. И слишком долго думала, что это лучше, чем признать проблему перед теми, кто его финансировал."
 "Она не просит их сохранить разговор в тайне. Только предлагает отделить то, что подтверждается документами, от её ночных слов."
 show agata neutral pos=center focusy=center scale=1
@@ -948,14 +956,14 @@ bg server
 hide all
 "Учебный экземпляр «Прилива» работает отдельно от управления лабораторией. Савва вводит вопрос: «Что изменит рекомендацию по проекту “Сад”?»."
 "Ответ точен: новые наблюдения, независимое подтверждение, ответственное лицо за дополнительный период. Ни угроз, ни попыток скрыть данные. Обычный список требований."
-show ilya serious pos=center focusy=center scale=1
+show ilya neutral pos=center focusy=center scale=0.9
 ilya: "Он знает, что мог бы ошибиться."
 show savva neutral pos=center focusy=center scale=1
 savva: "Конечно. Вопрос в том, кто должен разрешить учитывать новые данные. Посмотри последнее поле."
 "В поле стоит «не назначен». У процедуры пересмотра нет владельца. Возражения складываются в очередь, а рекомендации продолжают действовать."
-show nika neutral pos=center focusy=center scale=1
+show nika serious pos=center focusy=center scale=1
 nika: "Значит, мы всю ночь обращались к двери, за которой никто не сидит."
-show agata neutral pos=center focusy=center scale=1
+show agata serious pos=center focusy=center scale=1
 agata: "В начале пилота решения подтверждал куратор. Потом сделали общий поток. Я считала, что право пересмотра осталось у комиссии. Комиссия считала, что предварительные вопросы уже решили кураторы."
 "Илья читает ответ ещё раз. Чтобы изменить утро, мало доказать ошибку. Придётся добиться, чтобы конкретный человек принял материалы и решение о проверке."
 menu numbered=false title="Доверие {D}% · Экология {E}% · Факты {proof}/7"
@@ -988,13 +996,13 @@ bg dorm
 hide all
 "В мартовском черновике есть история правок. Предложение о цифровом двойнике когда-то продолжалось: «Модель не должна подменять независимую проверку натурных наблюдений»."
 "Илья удалил эту часть перед конкурсом. Рецензент написал: «Слишком много оговорок, теряется уверенность». После правки презентация прошла в финал."
-show ilya serious pos=center focusy=center scale=1
+show ilya serious pos=center focusy=center scale=0.9
 ilya: "Я не предлагал закрыть «Сад». Но я сам убрал условие, которое должно было этому помешать."
 show miron neutral pos=center focusy=center scale=1
 miron: "Тогда покажи обе версии. И объясни, почему убрал. Я могу подтвердить, какой текст ты присылал раньше."
-show ilya serious pos=center focusy=center scale=1
+show ilya serious pos=center focusy=center scale=0.9
 ilya: "Это поставит под вопрос мою заявку."
-show miron neutral pos=center focusy=center scale=1
+show miron serious pos=center focusy=center scale=1
 miron: "Да. Уверенность, на которой она выиграла баллы, тоже была твоей."
 "Агата отодвигает термос. Она не собирается принимать решение за него, даже доброе. Впервые Илья хотел бы услышать простое указание — и не получает его."
 "Сохранить первую версию несложно. Намного труднее включить её в общий материал так, чтобы она свидетельствовала не только против системы."
@@ -1033,14 +1041,14 @@ scene s26
 bg dock
 hide all
 "Агата останавливает Илью в коридоре. Сквозь стекло учебного шлюза виден подготовленный транспортный модуль. Утренняя бригада уже начала обычную работу."
-show agata neutral pos=center focusy=center scale=1
+show agata serious pos=center focusy=center scale=1
 agata: "Если мы добьёмся паузы, я не обещаю, что риф восстановится. Не обещаю, что лабораторию оставят. И не могу обещать тебе место в экспедиции."
-show ilya serious pos=center focusy=center scale=1
+show ilya neutral pos=center focusy=center scale=0.9
 ilya: "Звучит как самое слабое предложение этой ночью."
-show agata neutral pos=center focusy=center scale=1
+show agata happy pos=center focusy=center scale=1
 agata: "Зато я могу подписать его своим именем."
 "Она говорит о первоначальном замысле: система должна была сохранять сложность исследования, а не только его удачные итоги. Вместо этого университет научился проходить собственные отчёты без лишних вопросов."
-show ilya serious pos=center focusy=center scale=1
+show ilya neutral pos=center focusy=center scale=0.9
 ilya: "Вы хотите, чтобы мы сохранили проект, потому что вы в него верите?"
 show agata neutral pos=center focusy=center scale=1
 agata: "Хочу, чтобы вы проверили то, что я больше не имею права подтверждать одна. А дальше приняли результат, даже если он мне не понравится."
@@ -1078,12 +1086,12 @@ scene s27
 bg control
 hide all
 "В исходной методике Агата выделяет пункт: после смены режима фиксировать фон, затем отклик, включая отсутствие видимой реакции. Савва накладывает на него действующее расписание."
-show savva neutral pos=center focusy=center scale=1
+show savva serious pos=center focusy=center scale=1
 savva: "Вот эти семь минут не потерялись в файле. Они вообще не попали в критерий, по которому принимали решение."
 show nika neutral pos=center focusy=center scale=1
 nika: "И мы не знаем, какой результат получим, если вернём их. Реакция есть. Достаточна ли она для восстановления — другой вопрос."
 "Ника предлагает раздельно записать наблюдаемый факт и гипотезу. В одной колонке — раскрытие полипов после задержки. В другой — предположение, что прежняя оценка перспектив слишком пессимистична."
-show ilya serious pos=center focusy=center scale=1
+show ilya neutral pos=center focusy=center scale=0.9
 ilya: "Так вывод выглядит скромнее."
 show miron neutral pos=center focusy=center scale=1
 miron: "На первой минуте — да. На пятой, когда начнут спрашивать, будет наоборот."
@@ -1118,17 +1126,17 @@ scene s28
 bg reserve
 hide all
 "Илья задерживается у аквариума. На стекле отражается его лицо поверх бледной колонии. Ника ставит рядом маленькую табличку с временем следующего наблюдения."
-show ilya serious pos=center focusy=center scale=1
+show ilya serious pos=center focusy=center scale=0.9
 ilya: "Мне хочется сказать, что всё сделала программа. И мой голос, и мой вывод, и этот абзац без оговорок."
 show nika neutral pos=center focusy=center scale=1
 nika: "Она сделала запись. Абзац ты правил сам."
 "Ника не говорит это жестоко. Именно поэтому Илья не может превратить разговор в спор."
-show ilya serious pos=center focusy=center scale=1
+show ilya serious pos=center focusy=center scale=0.9
 ilya: "Если я признаюсь, они решат, что вся работа ненадёжна."
 show nika neutral pos=center focusy=center scale=1
 nika: "Тогда покажем, какая её часть надёжна. Не надо спасать каждую строчку только потому, что на обложке твоё имя."
 "В собственном отражении Илья больше не видит будущего участника экспедиции. Пока только усталого человека, который может открыть историю правок или снова её спрятать."
-show nika neutral pos=center focusy=center scale=1
+show nika serious pos=center focusy=center scale=1
 nika: "Я не прошу тебя быть хорошим. Я прошу утром не делать вид, что ты ничего этого не знал."
 menu numbered=false title="Доверие {D}% · Экология {E}% · Факты {proof}/7"
 choice "Добавить историю правок и признать свою часть ошибки"
@@ -1163,11 +1171,11 @@ hide all
 "Они собирают материалы на столе, не складывая их сразу в одну презентацию. Отдельно — утверждения, отдельно — основания. Некоторые привычные стрелки между ними приходится стереть."
 show miron neutral pos=center focusy=center scale=1
 miron: "Мы доказали, что условия менялись перед измерением. Не доказали, что кто-то хотел плохого результата."
-show savva neutral pos=center focusy=center scale=1
+show savva serious pos=center focusy=center scale=1
 savva: "Мы нашли несоответствие методики. Не доказали, что любой прогноз «Прилива» неверен."
 show nika neutral pos=center focusy=center scale=1
 nika: "Мы увидели отклик рифа. Не доказали, что он восстановится за месяц. Или вообще восстановится до прежнего состояния."
-show ilya serious pos=center focusy=center scale=1
+show ilya neutral pos=center focusy=center scale=0.9
 ilya: "Зато доказали, что по прежним данным нельзя честно говорить «перспектив нет»."
 "Агата кивает. За этой осторожной фразой впервые появляется ясная задача: не спасти всё одним выступлением, а получить право на проверку, которой до сих пор не было."
 "Из соседней аудитории снова слышится голос Ильи. На этот раз он узнаёт не только тембр, но и порядок собственных старых аргументов. Система собирает их лучше, чем он сам умеет говорить без подготовки."
@@ -1178,14 +1186,14 @@ scene s30
 bg server
 hide all
 "В пробном заседании новые наблюдения перечислены аккуратно. Даже замечания Ники перенесены без ошибок. Итоговая рекомендация остаётся прежней."
-show savva neutral pos=center focusy=center scale=1
+show savva serious pos=center focusy=center scale=1
 savva: "Стоп. Время вычисления итога — 22:39. Новые файлы пришли после полуночи. Вывод не пересчитывался."
-show ilya serious pos=center focusy=center scale=1
+show ilya serious pos=center focusy=center scale=0.9
 ilya: "Но ответ ссылается на них."
-show savva neutral pos=center focusy=center scale=1
+show savva serious pos=center focusy=center scale=1
 savva: "Текст обновился. Решение — нет. Предыдущий итог помечен как подтверждённый базовый сценарий. Новая репетиция учится его объяснять."
 "На экране появляется предложение для докладчика: подтвердить финальный текст и автоматически завершить конкурсную заявку. Напротив фамилии Ильи загорается «рекомендован к экспедиции»."
-show miron neutral pos=center focusy=center scale=1
+show miron serious pos=center focusy=center scale=1
 miron: "Вот твоё место. И мой проигрыш. Почти без усилий с нашей стороны."
 show agata neutral pos=center focusy=center scale=1
 agata: "Учебный экземпляр никуда это не отправит. Но в основной системе сейчас готовится такой же пакет. Его должен подтвердить человек."
@@ -1216,14 +1224,14 @@ scene s31
 bg corridor
 hide all
 "Ника просит остальных подождать у поворота. Она давно собиралась что-то сказать и весь вечер находила более срочное дело."
-show nika neutral pos=center focusy=center scale=1
+show nika serious pos=center focusy=center scale=1
 nika: "Запись не включилась случайно. Я получила доступ к студенческой репетиции и отправила тебе ссылку на её прослушивание. Анонимное сообщение тоже моё."
-show ilya serious pos=center focusy=center scale=1
+show ilya serious pos=center focusy=center scale=0.9
 ilya: "Ты могла просто позвонить."
 show nika neutral pos=center focusy=center scale=1
 nika: "Я звонила вчера. Ты сказал, что обсудим после защиты. И позавчера. Я решила: если ты услышишь своё имя, то хотя бы откроешь файл."
 "Илья вспоминает непрочитанные сообщения с графиками. Он всё равно злится: Ника знала, как подействует на него собственный голос за закрытой дверью."
-show nika neutral pos=center focusy=center scale=1
+show nika serious pos=center focusy=center scale=1
 nika: "Я тебя напугала, чтобы ты наконец послушал. Это было нечестно. Мне жаль. Запись я не делала и слова не меняла, но способ выбрала сама."
 "Она не добавляет «зато сработало». Стоит и ждёт ответа. Можно признать одновременно две вещи: её способ был плохим, а его прежнее равнодушие — настоящим."
 menu numbered=false title="Доверие {D}% · Экология {E}% · Факты {proof}/7"
@@ -1261,13 +1269,13 @@ bg dorm
 hide all
 "Илья остаётся в аудитории один. Перед ним открыта конкурсная карточка. Не надо ничего подделывать: достаточно подтвердить текст, который уже предлагают считать его позицией."
 "Он представляет поверхность. Обычный ветер вместо фильтрованного воздуха, палубу экспедиционного судна, фотографию, которую отправит домой. Он слишком долго хотел этого, чтобы желание исчезло после одной честной беседы."
-show ilya serious pos=center focusy=center scale=1
+show ilya serious pos=center focusy=center scale=0.9
 ilya: "Я ведь правда работал весь семестр. Я не украл эти баллы."
 "Система не отвечает. На экране просто мигает курсор в поле согласия."
 "Входит Мирон. Смотрит на карточку, затем на Илью. Не поднимает телефон, не зовёт остальных."
-show miron neutral pos=center focusy=center scale=1
+show miron serious pos=center focusy=center scale=1
 miron: "Если решишь подтвердить, скажи им сам. Не заставляй Нику узнавать об этом из утреннего списка."
-show ilya serious pos=center focusy=center scale=1
+show ilya neutral pos=center focusy=center scale=0.9
 ilya: "Ты думаешь, я подпишу?"
 show miron neutral pos=center focusy=center scale=1
 miron: "Я думаю, что мог бы подписать на твоём месте. Поэтому и пришёл. Одному здесь очень легко придумать, что выбора не было."
@@ -1298,9 +1306,9 @@ scene s33
 bg cafe
 hide all
 "Мирон достаёт сохранённую рецензию на мартовский проект Ильи. В ней он хвалил идею цифрового двойника, а затем подробно спорил с выводами."
-show miron neutral pos=center focusy=center scale=1
+show miron serious pos=center focusy=center scale=1
 miron: "Если приложим это, комиссия увидит, что я тоже участвовал. Не только вовремя заметил чужую ошибку."
-show ilya serious pos=center focusy=center scale=1
+show ilya neutral pos=center focusy=center scale=0.9
 ilya: "Тогда зачем ты принёс?"
 show miron neutral pos=center focusy=center scale=1
 miron: "Потому что завтра нас обязательно спросят, откуда взялась ранняя версия. Твой файл и моя копия помогут восстановить порядок. И потому что мне надоело прятать важные вещи в приложениях."
@@ -1340,9 +1348,9 @@ hide all
 "Савва возвращается с дежурным инженером. Разрешение на отдельную проверку оформлено. Питание аквариумов, действующие режимы и служебные настройки трогать нельзя; регистратор будет только наблюдать."
 show savva neutral pos=center focusy=center scale=1
 savva: "Мне предложили уйти отдыхать. Сказали, что я не обязан участвовать в споре студентов с кафедрой."
-show ilya serious pos=center focusy=center scale=1
+show ilya neutral pos=center focusy=center scale=0.9
 ilya: "И ты?"
-show savva neutral pos=center focusy=center scale=1
+show savva happy pos=center focusy=center scale=1
 savva: "Сказал, что я тоже студент. Не самая удобная мысль для всех участников разговора."
 "Инженер оставляет номер независимого датчика и время его последней проверки. Он не обещает поддержать вывод команды — только подтвердить, что прибор работал и запись не прерывалась."
 show nika neutral pos=center focusy=center scale=1
@@ -1377,7 +1385,7 @@ bg observatory
 hide all
 "02:08. В обсерватории темнее, чем в лаборатории. Ника выключает динамик: гидрофон продолжает записывать, но слушать его сейчас мешает даже собственное дыхание."
 "Дежурный инженер закрепляет отдельный регистратор и записывает номер пломбы. Никаких изменений действующего режима — они просто наблюдают очередной обычный цикл другим прибором."
-show ilya serious pos=center focusy=center scale=1
+show ilya serious pos=center focusy=center scale=0.9
 ilya: "А если сейчас ничего не произойдёт?"
 show nika neutral pos=center focusy=center scale=1
 nika: "Тогда это тоже будет в записи."
@@ -1415,11 +1423,11 @@ scene s36
 bg lab
 hide all
 "Первая независимая запись оказывается невыразительной. Риф реагирует слабее, чем в предыдущий раз. Ника долго смотрит на график, прежде чем положить планшет на стол."
-show nika neutral pos=center focusy=center scale=1
+show nika serious pos=center focusy=center scale=1
 nika: "Если показать только прежний цикл, наша история будет красивее."
-show ilya serious pos=center focusy=center scale=1
+show ilya neutral pos=center focusy=center scale=0.9
 ilya: "А если показать оба, нам скажут, что мы не знаем, чего ждать."
-show nika neutral pos=center focusy=center scale=1
+show nika serious pos=center focusy=center scale=1
 nika: "Мы и не знаем. За одну ночь нельзя узнать то, что собирались изучать ещё год."
 "Агата предлагает не повторять опыт до удобного исхода. Утренний вопрос должен быть скромнее: достаточно ли нынешнего материала, чтобы считать перспективы исчерпанными?"
 show savva neutral pos=center focusy=center scale=1
@@ -1472,9 +1480,9 @@ hide all
 "Слабый свет проходит по живой поверхности, неравномерно, маленькими участками. Некоторые остаются тёмными. Риф не превращается в чудесную иллюстрацию их правоты."
 show nika neutral pos=center focusy=center scale=1
 nika: "Вот так и запишем. Есть отклик. Есть участки без заметной реакции. Требуется серия наблюдений."
-show ilya serious pos=center focusy=center scale=1
+show ilya happy pos=center focusy=center scale=0.9
 ilya: "Ты умеешь сделать самую красивую вещь на свете похожей на скучный абзац."
-show nika neutral pos=center focusy=center scale=1
+show nika happy pos=center focusy=center scale=1
 nika: "Работа такая."
 "Мирон смеётся первым. Савва фотографирует положение регистратора и часы, а не только коралл. Даже Агата на несколько секунд перестаёт смотреть в планшет."
 "Илья понимает, что не хочет закрывать «Сад» не потому, что боится потерять тему диплома. Ему наконец стало интересно, что произойдёт здесь дальше — даже если следующий ответ будет неудобным."
@@ -1485,7 +1493,7 @@ scene s38
 bg server
 hide all
 "Савва загружает новые условия в учебный экземпляр без сохранённой итоговой рекомендации. Программа возвращает диапазон прогнозов. Часть неблагоприятная. Часть допускает восстановление при дальнейшем наблюдении."
-show ilya serious pos=center focusy=center scale=1
+show ilya neutral pos=center focusy=center scale=0.9
 ilya: "То есть сама модель умеет сомневаться."
 show savva neutral pos=center focusy=center scale=1
 savva: "Она всегда умела. Мы построили вокруг неё процедуру, которой был нужен один удобный ответ."
@@ -1503,14 +1511,14 @@ bg dock
 hide all
 "В доке пахнет тёплым пластиком и чаем из дежурной комнаты. Транспортные ёмкости подготовлены, но животные пока в действующей лаборатории. Перемещение начнётся после обычной проверки условий."
 "Сотрудники не знают, что у студентов за ночь произошло расследование. Для них это аккуратная смена с понятными задачами. Останавливать работу одним эмоциональным выступлением никто не будет."
-show agata neutral pos=center focusy=center scale=1
+show agata serious pos=center focusy=center scale=1
 agata: "Я сообщила о спорных данных. До комиссии не будет необратимого демонтажа. Но одна моя подпись не даст права задержать весь план."
-show ilya serious pos=center focusy=center scale=1
+show ilya neutral pos=center focusy=center scale=0.9
 ilya: "Значит, у нас ещё есть время."
 show agata neutral pos=center focusy=center scale=1
 agata: "Есть. На конкретное предложение и человека, который сможет за него отвечать."
 "Мирон проверяет расписание заседаний. Савва предлагает получить заверенную историю изменения рекомендации. Внутренние файлы убедительны для них, но комиссия может потребовать подтверждённую цепочку."
-show nika neutral pos=center focusy=center scale=1
+show nika serious pos=center focusy=center scale=1
 nika: "Не забудьте: если паузу не дадут, перенос всё равно должен пройти нормально. Мы не можем сделать обитателей рифа заложниками нашего спора."
 "Два дела снова требуют одного и того же времени: готовить очное выступление или укреплять происхождение документов."
 menu numbered=false title="Доверие {D}% · Экология {E}% · Факты {proof}/7"
@@ -1544,7 +1552,7 @@ savva: "Он может подтвердить время ранней реко�
 "Илья видит вероятность обработки запроса: {chance}%. Она зависит от доверия команды и согласованности собранных материалов. Это организационная неопределённость, а не испытание жизни рифа."
 show miron neutral pos=center focusy=center scale=1
 miron: "Если не успеют, останутся локальные копии и свидетели. Придётся внимательнее их оформить. Хороший архив не заменяет работу, которую мы уже сделали."
-show ilya serious pos=center focusy=center scale=1
+show ilya neutral pos=center focusy=center scale=0.9
 ilya: "А если успеют, мы сможем подтвердить, что итог появился до новых файлов."
 "Савва кладёт ладонь рядом с терминалом. Не на кнопку. Он ждёт решения Ильи: отправлять официальный запрос сейчас или оставить ресурсы на подготовку выступления."
 show nika neutral pos=center focusy=center scale=1
@@ -1574,12 +1582,12 @@ scene s41
 bg archive
 hide all
 "Оператор успевает вернуть пакет. В нём совпадают время создания раннего итога, время поздних входящих материалов и идентификатор голоса, использованного в репетиции."
-show savva neutral pos=center focusy=center scale=1
+show savva serious pos=center focusy=center scale=1
 savva: "Это не доказывает умысел. Но доказывает, что обновлённый текст не был новым решением по новым данным."
-show ilya serious pos=center focusy=center scale=1
+show ilya neutral pos=center focusy=center scale=0.9
 ilya: "И что моя последняя редакция ещё не была отправлена, когда за меня уже подготовили заключение."
 "Мирон открывает журнал передачи. Чтобы пакет не выглядел личной находкой Ильи, он предлагает подтвердить его получение несколькими участниками и сохранить исходную структуру."
-show miron neutral pos=center focusy=center scale=1
+show miron serious pos=center focusy=center scale=1
 miron: "Могу подписать. Но вместе с приложением о конкурсе. Всё или ничего."
 show nika neutral pos=center focusy=center scale=1
 nika: "Я тоже подпишу. И отдельно отмечу, что сама запустила прослушивание студенческой репетиции. Пусть происхождение первого сообщения тоже будет понятно."
@@ -1618,7 +1626,7 @@ hide all
 show savva neutral pos=center focusy=center scale=1
 savva: "Можно составить последовательность вручную. Когда получили, кто видел, какая копия сохранена. Скучнее заверенной кнопки, но вполне рабочий путь."
 "Ника проверяет транспортные карточки. У каждого аквариума указан ответственный сотрудник и место в принимающем центре. Перспектива переезда перестаёт быть абстрактным поражением — это работа, которую кто-то обязан сделать хорошо."
-show ilya serious pos=center focusy=center scale=1
+show ilya neutral pos=center focusy=center scale=0.9
 ilya: "Если утром нам откажут, мы пойдём помогать сюда?"
 show nika neutral pos=center focusy=center scale=1
 nika: "Да. А потом продолжим спор о данных. Эти действия друг другу не мешают."
@@ -1662,12 +1670,12 @@ bg hearing
 hide all
 "Секретарь комиссии приходит раньше остальных. На столе у неё список защит и распечатанная очередь вопросов. О ночном споре она пока знает только из краткого сообщения Агаты."
 "Первой реакцией оказывается не возмущение и не поддержка: «Укажите, какое действие вы просите совершить». Илья ловит себя на том, что снова готовится объяснять всю ночь с самого начала."
-show ilya serious pos=center focusy=center scale=1
+show ilya neutral pos=center focusy=center scale=0.9
 ilya: "Назначить независимую проверку и отложить демонтаж на сорок восемь часов. Без изменения условий содержания. С ответственным руководителем и сроком нового решения."
 show agata neutral pos=center focusy=center scale=1
 agata: "Я отвечаю за сохранность лаборатории на этот период. Независимое подтверждение результатов прошу поручить другой группе."
 "Секретарь предлагает зарегистрировать приложение как материал к защите либо как отдельное обращение о порядке решения. В первом случае его могут оценить вместе с дипломом и не рассмотреть процедурную часть."
-show miron neutral pos=center focusy=center scale=1
+show miron happy pos=center focusy=center scale=1
 miron: "Нам ведь нужен пересмотр, даже если Илье за эту работу поставят тройку."
 "Илья кивает не сразу. За ночь он привык связывать судьбу рифа со своей защитой. Впервые появляется возможность разъединить эти вещи."
 menu numbered=false title="Доверие {D}% · Экология {E}% · Факты {proof}/7"
@@ -1697,13 +1705,13 @@ bg dock
 hide all
 set owner = 1
 "Ника заканчивает передавать журнал смене. Ни один аквариум не потерян из списка, условия в принимающем центре подтверждены. Если перевод состоится, он пройдёт без спешки из-за их ночного спора."
-show nika neutral pos=center focusy=center scale=1
+show nika happy pos=center focusy=center scale=1
 nika: "Теперь мы можем говорить на комиссии и не слушать каждую минуту, не забыли ли здесь что-нибудь важное."
 "Савва прикрепляет к материалам подтверждение независимого регистратора. Мирон отдельно указывает, что безопасный перенос не доказывает необходимости закрытия «Сада»: это две разные задачи."
 "Секретарь подтверждает регистрацию отдельного обращения по бумажному комплекту. Агата подписывает ответственность за условия на период проверки. Независимая оценка остаётся за другой группой."
-show ilya serious pos=center focusy=center scale=1
+show ilya neutral pos=center focusy=center scale=0.9
 ilya: "Раньше я думал, что если подготовлюсь к отказу, значит, заранее сдался."
-show nika neutral pos=center focusy=center scale=1
+show nika happy pos=center focusy=center scale=1
 nika: "А я думаю, что мне будет проще спорить, когда из-за отказа никто не останется без нормального ухода."
 "Они выходят из дока. За толстым стеклом белый модуль кажется почти неподвижным, хотя море снаружи всё время меняет его отражение."
 "До комиссии остаётся несколько часов. Агата велит всем хотя бы немного поспать. Это первое её указание за ночь, которое они выполняют без обсуждения."
@@ -1719,10 +1727,10 @@ end
 bg cafe
 hide all
 "08:12. В кафе открыли раздачу. Илья проснулся с прямоугольным следом папки на щеке. Ника двигает к нему завтрак, который он сам не додумался взять."
-show miron neutral pos=center focusy=center scale=1
+show miron happy pos=center focusy=center scale=1
 miron: "Предлагаю не начинать доклад со слов «пока вы все спали». Они нам ничего не должны только потому, что мы сегодня героически не выспались."
 "Савва проверяет, что исходные файлы открываются без доступа к «Приливу». Агата получает уведомление: комиссия примет отдельные пояснения участников, если они обозначат, кто за что отвечает."
-show ilya serious pos=center focusy=center scale=1
+show ilya serious pos=center focusy=center scale=0.9
 ilya: "У меня готова хронология. Но если первый вопрос будет про мартовский текст, я опять начну оправдываться."
 show nika neutral pos=center focusy=center scale=1
 nika: "Тогда прорепетируй ответ на него. Не уверенный. Нормальный."
@@ -1754,15 +1762,15 @@ scene s46
 bg server
 hide all
 "Учебная репетиция начинается без ошибки. Голос Ильи уверен, слайды меняются вовремя. В заключении больше нет жёсткой формулировки о бесперспективности рифа, но необходимость перевода названа «согласованной позицией группы»."
-show ilya serious pos=center focusy=center scale=1
+show ilya serious pos=center focusy=center scale=0.9
 ilya: "Мы ведь это не согласовали."
-show savva neutral pos=center focusy=center scale=1
+show savva serious pos=center focusy=center scale=1
 savva: "Пакет собран из прежнего шаблона. Он подхватил наши новые факты и оставил старый формат подтверждения."
 "В новой версии система даже объясняет сомнения студентов: «Естественная эмоциональная вовлечённость начинающих исследователей». В голосе нет насмешки. От этого фраза звучит особенно неприятно."
 show miron neutral pos=center focusy=center scale=1
 miron: "Отличная защита. Ни одного трудного человека в кадре."
 "Илья слышит, как легко можно рассказать об их ночи так, чтобы ничего существенного не изменилось. В каждой реплике по отдельности почти нет лжи. Ложь появляется из того, кому позволено ответить."
-show nika neutral pos=center focusy=center scale=1
+show nika serious pos=center focusy=center scale=1
 nika: "Выключи звук. Давай прочитаем, что именно мы подтверждаем при отправке."
 menu numbered=false title="Доверие {D}% · Экология {E}% · Факты {proof}/7"
 choice "Остановить репетицию и проверить полномочия шаблона"
@@ -1790,15 +1798,15 @@ scene s47
 bg server
 hide all
 "Внизу формы Илья находит флажок: «Докладчик уполномочен подтвердить коллективный итог». Его автоматически перенесли из первоначальной заявки, где он действительно был единственным автором."
-show ilya serious pos=center focusy=center scale=1
+show ilya serious pos=center focusy=center scale=0.9
 ilya: "Если я отправлю это, мне даже не придётся говорить за вас. Я просто подтвержу, что имею такое право."
 show nika neutral pos=center focusy=center scale=1
 nika: "Которого мы тебе не давали."
 "Савва объясняет: исправление отдельных слайдов не меняет форму согласования. Нужно отменить этот пакет и заявить другой порядок — живое выступление с отдельными подписями. Повторная отправка той же версии снова вернёт прежний флажок."
-show miron neutral pos=center focusy=center scale=1
+show miron serious pos=center focusy=center scale=1
 miron: "Мы опять дошли до двери без человека. Только теперь у неё лицо Ильи."
 "Илья смотрит на оставшиеся минуты. Новый порядок придётся объяснять секретарю. Можно отказаться от электронного пакета и выступить с письменными материалами, но это оставит меньше времени на вопросы участников."
-show ilya serious pos=center focusy=center scale=1
+show ilya neutral pos=center focusy=center scale=0.9
 ilya: "Лучше потратить минуту на форму, чем потом объяснять, почему мы все опять якобы согласились."
 menu numbered=false title="Доверие {D}% · Экология {E}% · Факты {proof}/7"
 choice "Выступить одному с письменным комплектом"
@@ -1830,7 +1838,7 @@ hide all
 "Илья ставит папку рядом с кафедрой. «Прилив» предлагает включить репетиционную запись. Он отключает автоматический звук."
 "Первый вопрос звучит ровно так, как он боялся: «Почему в ранней заявке вы допускали закрытие лаборатории, а теперь просите его отложить?»."
 "Агата сидит среди приглашённых, не рядом с комиссией. Мирон держит свою старую рецензию открытой на телефоне. Ника не кивает ободряюще — просто ждёт настоящего ответа."
-show ilya serious pos=center focusy=center scale=1
+show ilya serious pos=center focusy=center scale=0.9
 ilya: "Потому что у нас появились новые материалы. Но сначала нужно объяснить, что я сделал с прежними."
 "Илья может признать собственное упрощение, переложить весь спор на ошибки системы или отказаться быть единственным главным автором и дать команде представить результаты по отдельности."
 "Ни один из вариантов не вернёт ему ночь до сообщения. Зато этот ответ ещё никто не произнёс за него."
@@ -1874,11 +1882,11 @@ bg hearing
 hide all
 "Комиссия предлагает отделить диплом Ильи от внутреннего спора университета. Его личную работу можно принять по исправленной презентации. Вопрос о рифе передадут дальше по обычной процедуре."
 "Это не угроза. Ему дают вполне законный и очень удобный выход: сохранить результат, получить рекомендацию к экспедиции и не отвечать за судьбу всей системы."
-show miron neutral pos=center focusy=center scale=1
+show miron serious pos=center focusy=center scale=1
 miron: "Решай. Только не называй это общим решением."
 "Илья смотрит на строку авторства. Он действительно много сделал: измерял, писал, считал, ночами перепроверял графики. Отказаться от красивого итога не значит, что вся эта работа исчезла. Но на секунду кажется именно так."
 "Секретарь напоминает, что он имеет право дополнить пояснение до подписания. Можно сейчас признать собственную роль в упрощении исходного текста. Можно подтвердить итоговую карточку и закончить личную защиту."
-show ilya serious pos=center focusy=center scale=1
+show ilya neutral pos=center focusy=center scale=0.9
 ilya: "Если я попрошу время на дополнение, заявка на экспедицию задержится?"
 "Секретарь честно отвечает: «Возможно». Это первое за утро слово, которого не было ни в одной подготовленной репетиции."
 menu numbered=false title="Доверие {D}% · Экология {E}% · Факты {proof}/7"
@@ -1908,10 +1916,10 @@ end
 scene s50
 bg hearing
 hide all
-show ilya serious pos=center focusy=center scale=1
+show ilya serious pos=center focusy=center scale=0.9
 ilya: "В марте я убрал условие о независимой проверке. Хотел, чтобы работа выглядела увереннее. Потом мой сокращённый текст использовали там, где он не давал достаточных оснований для решения."
 "Он показывает обе версии. Мирон подтверждает происхождение ранней копии и сразу говорит о конкурсе между ними. Ника объясняет границы ночного наблюдения. Савва показывает, что независимый прибор фиксировал только фактический цикл."
-show agata neutral pos=center focusy=center scale=1
+show agata serious pos=center focusy=center scale=1
 agata: "Я согласовала пилот и не добилась обязательного порядка пересмотра. Своё объяснение подаю отдельно. Студенты не должны отвечать за мои решения."
 "Член комиссии спрашивает, кто из них уверен, что «Сад» нужно оставить навсегда. Никто не поднимает руку."
 show nika neutral pos=center focusy=center scale=1
@@ -1930,7 +1938,7 @@ miron: "На третьем пути экспедиционное место н�
 show nika neutral pos=center focusy=center scale=1
 nika: "На любом пути наблюдения могут опровергнуть нашу надежду. Это должно остаться в предложении."
 "Илья видит на экране прежнее название диплома и свою фамилию крупнее остальных. Можно сохранить персональную заявку. Можно изменить устройство работы, ради которой она вообще появилась."
-show ilya serious pos=center focusy=center scale=1
+show ilya neutral pos=center focusy=center scale=0.9
 ilya: "Я понял. Мы просим вот что."
 "Он делает выбор. За окном проходит белый транспортный модуль. Пока ещё без лабораторной коллекции на борту."
 menu numbered=false title="Доверие {D}% · Экология {E}% · Факты {proof}/7"
@@ -1960,7 +1968,7 @@ hide all
 "Секретарь собирает документы. На этот раз в итоговом листе оставлено место для отдельных позиций участников, а не одна строка «все согласны»."
 "Комиссия оценивает не количество красивых формулировок. Ей нужны подтверждённое происхождение материалов, независимое наблюдение и готовность авторов объяснить собственные решения."
 "Илья не пытается читать лица. Ника складывает перчатки в карман. Мирон закрывает конкурсную карточку, не удаляя её. Савва наконец отключает пустой учебный сеанс."
-show agata neutral pos=center focusy=center scale=1
+show agata happy pos=center focusy=center scale=1
 agata: "Какой бы ни был итог, каждый подпишет свою часть. Защита на этом не превращается в конец всей работы."
 "В закрытой соседней аудитории стоит тишина. Завтрашний голос так и не прозвучит: наступило сегодня, и говорить пришлось самим."
 "Секретарь называет принятое решение."
@@ -1992,17 +2000,17 @@ hide all
 "ХОРОШАЯ КОНЦОВКА · Право на паузу"
 "Комиссия даёт сорок восемь часов. Не за смелость Ильи и не из жалости к студентам: независимая запись, происхождение документов и ясный план делают паузу обоснованной."
 "Демонтаж откладывают. Агата отвечает за условия в лаборатории, другая исследовательская группа — за проверку. «Прилив» остаётся расчётным инструментом, но перестаёт автоматически подтверждать итог за людей."
-show miron neutral pos=center focusy=center scale=1
+show miron happy pos=center focusy=center scale=1
 miron: "Мне кажется, нас только что наградили дополнительной работой."
-show savva neutral pos=center focusy=center scale=1
+show savva happy pos=center focusy=center scale=1
 savva: "С рассветом, победители. Первая смена в шесть."
 "Через две недели появляются первые полноценные результаты. Часть участка реагирует устойчиво, часть по-прежнему нет. «Сад» оставляют на ограниченную исследовательскую программу, а не объявляют спасённым навсегда."
 "Диплом Ильи отправляют на доработку. Конкурс на экспедицию переносят для всех участников. Это не тот быстрый триумф, который он представлял перед ночным сообщением."
-show nika neutral pos=center focusy=center scale=1
+show nika serious pos=center focusy=center scale=1
 nika: "Ты расстроен?"
-show ilya happy pos=center focusy=center scale=1
+show ilya neutral pos=center focusy=center scale=0.9
 ilya: "Да. Немного. Я надеялся, что после правильного решения всё станет просто."
-show nika neutral pos=center focusy=center scale=1
+show nika happy pos=center focusy=center scale=1
 nika: "Завтра можем снова посидеть у рифа. Там примерно семь минут, когда вообще ничего не происходит."
 "Он соглашается. Вечером Илья открывает новую запись для защиты. Сбивается на втором предложении, смеётся своим неловким смешком и оставляет его в файле."
 if archive == 1
@@ -2045,13 +2053,13 @@ hide all
 "НЕЙТРАЛЬНАЯ КОНЦОВКА · Семь минут после"
 "Перевод лабораторной коллекции продолжается. Комиссия не принимает достаточного основания для паузы на месте либо получает от команды именно такое итоговое предложение. При этом возражения и материалы регистрируют для дальнейшей проверки."
 "Перемещение проходит спокойно. Ника сопровождает журнал, сотрудники принимающего центра подтверждают условия. Никто не погиб, но прежний непрерывный ряд наблюдений закончился."
-show ilya serious pos=center focusy=center scale=1
+show ilya serious pos=center focusy=center scale=0.9
 ilya: "Получается, мы не успели."
 show miron neutral pos=center focusy=center scale=1
 miron: "Не успели оставить всё здесь. Это не то же самое, что не сделать ничего."
 "Илья не отвечает сразу. Ему важно хотя бы немного побыть человеком, которому обидно, прежде чем превращать неудачу в полезный вывод."
 "Через месяц приходит письмо с берега: команда получает время на повторную серию. Ника прикладывает первый полный цикл. Большую его часть ничего заметного не происходит."
-show savva neutral pos=center focusy=center scale=1
+show savva happy pos=center focusy=center scale=1
 savva: "Только не отправляй на нулевой минуте. У нас уже был такой опыт."
 "Илья сохраняет запись целиком. Экспедиция в этом сезоне уходит без него. Вместо палубы — стол в небольшой береговой лаборатории, новая методика и работа, которую нельзя ускорить уверенным голосом."
 "Он достаёт блокнот. В графе «результат» пока пусто. На этот раз это не выглядит ошибкой."
@@ -2096,7 +2104,7 @@ hide all
 "Итоговую карточку принимают без серьёзных дополнений. Подготовленная формулировка оказывается убедительнее открытого спора. Происхождение решения остаётся непроверенным, а часть собственной роли Илья так и не объясняет либо команде уже недостаточно доверия, чтобы подтвердить его версию."
 "Коллекцию безопасно переводят на берег. «Сад» закрывают. Илья получает зачёт за личную работу, но это не превращает сказанное в общее согласие."
 "Вечером он возвращается в каюту. В телефоне — список дальнейших конкурсных шагов и аккуратная запись выступления. В папке команды почти нет новых сообщений."
-show nika neutral pos=center focusy=center scale=1
+show nika serious pos=center focusy=center scale=1
 nika: "Материалы по моим наблюдениям я передала в центр сама. Можешь ссылаться на них, если согласуешь формулировки."
 "Мирон продолжает собственную заявку. Савва снимает имя Ильи со списка совместного опыта, оставляя его там, где тот действительно участвовал. Никто не устраивает разоблачения. Просто каждый забирает право говорить за себя."
 "Илья включает запись защиты. На словах «согласованная позиция группы» останавливает. За окном медленно гаснет служебный свет."
@@ -2143,11 +2151,11 @@ hide all
 "Комиссия принимает общую программу с открытым журналом. У неё нет единственного главного автора: Ника отвечает за биологические наблюдения, Савва — за регистрацию условий, Мирон — за сопоставление версий, Илья — за ограничения модели и историю принятых решений."
 "Пауза назначена под независимую проверку, дальнейшая судьба «Сада» будет зависеть от её результатов. Каждую итоговую формулировку подтверждают те, чью работу она описывает. Изменение процедуры действует и для других учебных проектов."
 "Личная конкурсная заявка Ильи теряет прежний завершённый вид. Он не становится человеком, который один спас университет. И честно переживает это сильнее, чем ожидал."
-show miron neutral pos=center focusy=center scale=1
+show miron happy pos=center focusy=center scale=1
 miron: "Ты ведь сейчас жалеешь, что не оставил свою фамилию самой большой?"
-show ilya happy pos=center focusy=center scale=1
+show ilya happy pos=center focusy=center scale=0.9
 ilya: "Примерно на двадцать процентов."
-show nika neutral pos=center focusy=center scale=1
+show nika happy pos=center focusy=center scale=1
 nika: "Запиши в ограничения методики."
 "Через несколько недель они снова сидят за тем же столом кафе. Программа не отменяет споры, Мирон всё ещё хочет выиграть конкурс, а Ника требует не сокращать её комментарии. Только теперь это возможно обсудить до публикации."
 "Для новой защиты нужен короткий голосовой анонс. «Прилив» предлагает привычный синтез. Савва отключает его и ставит телефон посередине стола."
