@@ -1359,8 +1359,8 @@ body {
   text-align: left;
   color: #fff;
 
-  background: rgba(0,0,0,0.40);
-  border: var(--choice-border-width) solid rgba(255,255,255,0.18);
+  background: #18363d;
+  border: var(--choice-border-width) solid #71969c;
   border-radius: var(--choice-radius);
 
   cursor: pointer;
@@ -1378,8 +1378,8 @@ body {
 
 .choiceBtn:hover,
 .choiceBtn:focus-visible {
-  background: rgba(0,0,0,0.40);
-  border-color: rgba(255,255,255,0.32);
+  background: #24545a;
+  border-color: #9ce7e1;
   transform: translateY(-1px);
   outline: none;
 }
