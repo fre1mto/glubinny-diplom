@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<title>Проверка читаемости диалогов</title>
+<h1>Проверка читаемости диалогов</h1>
+<p>Из корня проекта запустите <code>python -m http.server</code> и откройте
+<code>http://localhost:8000/tests/dialog-readability.html</code>. Сохранения не используются.</p>
+<pre id="result" role="status">Идёт проверка…</pre>
+<iframe id="game" title="Проверяемая игра" style="border:0"></iframe>
+<script>
+const frame = document.querySelector('#game');
+const result = document.querySelector('#result');
+const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
+function check(ok, message) { if (!ok) throw new Error(message); }
+
+async function until(condition, message) {
+  const end = performance.now() + 10000;
+  while (!condition()) {
+    if (performance.now() >= end) throw new Error(message);
+    await pause(40);
+  }
+}
+
+async function run(width, height) {
+  frame.width = width;
+  frame.height = height;
+  // Новый документ для каждой ширины, даже если исходный URL совпадает.
+  frame.src = '../index.html?nosave=true&testWidth=' + width;
+  await until(() => frame.contentWindow.location.search.includes('testWidth=' + width) &&
+    frame.contentDocument.querySelector('#textBox')?.textContent.trim(), 'Не появилась первая реплика');
+  const doc = frame.contentDocument;
+  const dialog = doc.querySelector('#dialog'), name = doc.querySelector('#nameBox'), text = doc.querySelector('#textBox');
+  const style = el => frame.contentWindow.getComputedStyle(el);
+  async function next() {
+    const before = text.textContent;
+    await pause(450); // Не имитировать двойное нажатие Enter.
+    dialog.dispatchEvent(new frame.contentWindow.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    await until(() => text.textContent !== before && text.textContent.trim(), 'Не удалось перейти к следующей реплике');
+  }
+  let multiline = false, speaker = false, narrationAfterSpeaker = false;
+  for (let i = 0; i < 12; i++) {
+    const range = doc.createRange();
+    range.selectNodeContents(text);
+    const rects = Array.from(range.getClientRects()).filter(r => r.width > 0);
+    if (rects.length) {
+      const first = rects[0], last = rects[rects.length - 1];
+      if (last.top > first.top + 1) {
+        multiline = true;
+        const css = style(text);
+        check(parseFloat(css.lineHeight) >= parseFloat(css.fontSize) * 1.5, 'Слишком тесный межстрочный интервал');
+        const panel = dialog.getBoundingClientRect();
+        check(panel.left >= -1 && panel.right <= width + 1 && panel.top >= -1 && panel.bottom <= height + 1 &&
+          rects.every(r => r.left >= panel.left - 1 && r.right <= panel.right + 1 && r.bottom <= panel.bottom + 1),
+          'Длинная реплика не помещается в панели');
+      }
+    }
+    if (name.getClientRects().length && name.textContent.trim()) {
+      const css = style(name);
+      check(css.boxShadow.includes('inset') && css.boxShadow.includes(css.color) &&
+        /\s[1-9]\d*(?:\.\d+)?px\s/.test(css.boxShadow), 'Нет видимой цветной метки говорящего');
+      speaker = true;
+    } else if (speaker) {
+      check(!name.getClientRects().length, 'После смены говорящего осталась пустая плашка');
+      narrationAfterSpeaker = true;
+    }
+    if (multiline && narrationAfterSpeaker) return;
+    await next();
+  }
+  throw new Error('В начале игры не встретились длинная реплика, имя и следующий абзац рассказчика');
+}
+
+(async () => {
+  for (const [w, h] of [[390, 844], [1366, 768]]) {
+    try { await run(w, h); }
+    catch (error) { throw new Error(w + '×' + h + ': ' + error.message); }
+  }
+  result.textContent = 'PASS: читаемость реплик и смена говорящего (390×844, 1366×768)';
+})().catch(error => { result.textContent = 'FAIL: ' + error.message; });
+</script>
+</html>
