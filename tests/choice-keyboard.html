@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<title>Тест выбора с клавиатуры</title>
+<h1>Выбор ответа с клавиатуры</h1>
+<p>Запустите <code>python -m http.server</code> из корня проекта и откройте
+<code>http://localhost:8000/tests/choice-keyboard.html</code>. Сохранения не используются.</p>
+<pre id="result" role="status">Идёт проверка…</pre>
+<iframe id="game" title="Первый выбор в игре" width="390" height="844"></iframe>
+<script>
+const frame = document.querySelector('#game');
+const result = document.querySelector('#result');
+const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
+function check(ok, message) { if (!ok) throw new Error(message); }
+async function until(condition, message) {
+  const end = performance.now() + 10000;
+  while (!condition()) {
+    check(performance.now() < end, message);
+    await pause(50);
+  }
+}
+
+async function run() {
+  frame.src = '../index.html?nosave=true';
+  await until(() => frame.contentDocument.querySelector('#textBox')?.textContent.trim(), 'Не загрузилась игра');
+  const doc = frame.contentDocument;
+  const dialog = doc.querySelector('#dialog'), text = doc.querySelector('#textBox');
+  const options = () => [...doc.querySelectorAll('#choices button.choiceBtn')];
+  for (let i = 0; i < 20 && !options().length; i++) {
+    await pause(450); // В игре есть защита от двойного нажатия.
+    const before = text.textContent;
+    dialog.dispatchEvent(new frame.contentWindow.KeyboardEvent('keydown', { key: 'Enter', bubbles: true }));
+    await until(() => options().length || text.textContent !== before, 'Реплика не сменилась');
+  }
+  const buttons = options();
+  check(buttons.length === 2, 'Не показаны два начальных варианта');
+  check(doc.activeElement === buttons[0], 'Первый ответ не получил фокус');
+  check(buttons[1].textContent.includes('Нике'), 'Второй вариант должен вести к Нике');
+
+  const prompt = text.textContent;
+  function move(key, index, shiftKey = false) {
+    const event = new frame.contentWindow.KeyboardEvent('keydown', { key, shiftKey, bubbles: true, cancelable: true });
+    doc.activeElement.dispatchEvent(event);
+    check(event.defaultPrevented === !shiftKey, 'Неверная обработка: ' + key + ', Shift=' + shiftKey);
+    check(doc.activeElement === buttons[index], 'Неверный фокус после ' + key);
+    check(options()[0] === buttons[0] && buttons[index].getClientRects().length && text.textContent === prompt,
+      'Переход по вариантам преждевременно закрыл выбор');
+  }
+  move('ArrowUp', 0);
+  move('ArrowDown', 1);
+  move('ArrowDown', 1);
+  move('ArrowUp', 0);
+  move('ArrowDown', 0, true);
+  move('End', 1);
+  move('Home', 0);
+  move('End', 1);
+
+  // Синтетический Enter не активирует HTML-кнопку. Проверяем переход явной активацией.
+  doc.activeElement.click();
+  await until(() => !options().length && text.textContent.includes('Ника'), 'Не открылась ветка Ники');
+  check(doc.activeElement === dialog, 'После выбора фокус не вернулся к реплике');
+}
+run().then(() => { result.textContent = 'PASS: фокус, границы списка и переход в выбранную ветку'; })
+  .catch(error => { result.textContent = 'FAIL: ' + error.message; });
+</script>
+</html>
