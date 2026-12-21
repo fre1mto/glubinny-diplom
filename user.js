@@ -49,6 +49,24 @@ window.VN_USER = {
     const choices = document.getElementById("choices");
     let touchedDialog = false;
 
+    // Стрелки меняют фокус, а выбор по-прежнему подтверждается Enter или пробелом.
+    choices.addEventListener("keydown", (event) => {
+      if (event.defaultPrevented || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+      if (!["ArrowDown", "ArrowUp", "Home", "End"].includes(event.key)) return;
+
+      const buttons = Array.from(choices.querySelectorAll(".choiceList button.choiceBtn:not(:disabled)"));
+      const current = buttons.indexOf(event.target);
+      if (current < 0) return;
+
+      let next = current;
+      if (event.key === "ArrowDown") next = Math.min(current + 1, buttons.length - 1);
+      if (event.key === "ArrowUp") next = Math.max(current - 1, 0);
+      if (event.key === "Home") next = 0;
+      if (event.key === "End") next = buttons.length - 1;
+      event.preventDefault();
+      buttons[next].focus();
+    });
+
     // Не сбрасываем прохождение, если игрок случайно нажал на перезапуск.
     document.getElementById("btnRestart").addEventListener("click", (event) => {
       const message = document.documentElement.lang === "en"
