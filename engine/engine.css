@@ -1699,6 +1699,11 @@ body {
     --choice-padding-x: var(--compact-choice-padding-x);
     --choice-font-size: var(--compact-choice-font-size);
   }
+
+  .topbar .icon-btn {
+    min-width: 44px;
+    min-height: max(44px, var(--control-min-height));
+  }
 }
 
 /* Контейнер для размытого фона */
