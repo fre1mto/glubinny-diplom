@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<title>Тест игры на узком экране</title>
+<h1>Кнопки панели и длинные варианты ответа</h1>
+<p>Из корня проекта запустите <code>python -m http.server</code> и откройте
+<code>http://localhost:8000/tests/mobile-layout.html</code>. Сохранения не используются.</p>
+<pre id="result" role="status">Идёт проверка…</pre>
+<iframe id="game" title="Игра: итоговый выбор" style="border:0"></iframe>
+<script>
+const frame = document.querySelector('#game'), result = document.querySelector('#result');
+const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
+function check(ok, message) { if (!ok) throw new Error(message); }
+async function until(condition, message) {
+  const end = performance.now() + 10000;
+  while (!condition()) {
+    check(performance.now() < end, message);
+    await pause(40);
+  }
+}
+function contains(outer, inner) {
+  return inner.left >= outer.left - 1 && inner.right <= outer.right + 1 &&
+    inner.top >= outer.top - 1 && inner.bottom <= outer.bottom + 1;
+}
+
+async function run(width, height) {
+  frame.width = width;
+  frame.height = height;
+  const query = '?novel=s51&nosave=true&testWidth=' + width;
+  frame.src = '../index.html' + query;
+  await until(() => frame.contentWindow.location.search === query &&
+    frame.contentDocument.querySelector('#textBox')?.textContent.trim(), 'Не загрузилась сцена');
+  const doc = frame.contentDocument, win = frame.contentWindow;
+  const dialog = doc.querySelector('#dialog'), text = doc.querySelector('#textBox');
+  const viewport = {left: 0, top: 0, right: width, bottom: height};
+  check(win.innerWidth === width && win.innerHeight === height, 'Неверный размер игрового окна');
+
+  // Проверка попадания без нажатий: не меняем звук, настройки и прогресс.
+  for (const id of ['btnMute', 'btnSettings', 'btnStats', 'btnRestart']) {
+    const button = doc.getElementById(id);
+    check(button && !button.disabled, id + ': кнопка недоступна');
+    const r = button.getBoundingClientRect();
+    check(r.width >= 44 && r.height >= 44, id + ': область нажатия меньше 44×44');
+    check(contains(viewport, r), id + ': кнопка за краем экрана');
+    const x = r.left + r.width / 2, y = r.top + r.height / 2;
+    for (const [px, py] of [[x,y], [r.left+2,y], [r.right-2,y], [x,r.top+2], [x,r.bottom-2]]) {
+      check(button.contains(doc.elementFromPoint(px, py)), id + ': область нажатия перекрыта');
+    }
+  }
+
+  const choices = () => [...doc.querySelectorAll('#choices button.choiceBtn')];
+  for (let i = 0; i < 16 && !choices().length; i++) {
+    await pause(450); // В игре есть защита от двойного нажатия.
+    const before = text.textContent;
+    dialog.dispatchEvent(new win.KeyboardEvent('keydown', {key: 'Enter', bubbles: true}));
+    await until(() => choices().length || text.textContent !== before, 'Реплика не сменилась');
+  }
+  const buttons = choices();
+  const longText = 'Подать общую работу с открытым журналом и отдельным согласием авторов';
+  check(buttons.length === 3 && buttons.some(b => b.textContent.trim() === longText),
+    'Не показаны ожидаемые варианты сцены s51');
+  for (const button of buttons) {
+    const label = button.querySelector('.choiceLabel'), box = button.getBoundingClientRect();
+    check(label && parseFloat(win.getComputedStyle(label).fontSize) >= 14, 'Подпись меньше 14 px');
+    check(contains(viewport, box) && box.width > 0 && box.height > 0, 'Ответ за краем экрана');
+    const range = doc.createRange();
+    range.selectNodeContents(label);
+    const lines = [...range.getClientRects()].filter(r => r.width > 0 && r.height > 0);
+    check(lines.length && lines.every(r => contains(box, r)), 'Текст выходит за границы кнопки');
+    if (label.textContent.trim() === longText) {
+      check(lines.at(-1).top > lines[0].top + 1, 'Длинный ответ не переносится');
+    }
+  }
+  check(doc.documentElement.scrollWidth <= width, 'Страница прокручивается по горизонтали');
+}
+(async () => {
+  for (const [w, h] of [[320, 568], [390, 844]]) {
+    try { await run(w, h); }
+    catch (error) { throw new Error(w + '×' + h + ': ' + error.message); }
+  }
+  result.textContent = 'PASS: кнопки 44×44 и длинные ответы (320×568, 390×844)';
+})().catch(error => { result.textContent = 'FAIL: ' + error.message; });
+</script>
+</html>
