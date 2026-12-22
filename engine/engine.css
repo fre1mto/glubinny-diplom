@@ -1706,6 +1706,13 @@ body {
   }
 }
 
+@media (max-width: 600px) and (orientation: portrait) {
+  .choiceLabel {
+    font-size: max(14px, 1em);
+    text-wrap: balance;
+  }
+}
+
 /* Контейнер для размытого фона */
 .blur-bg-layer {
   position: absolute;
