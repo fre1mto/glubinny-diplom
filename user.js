@@ -42,11 +42,34 @@ window.VN_USER = {
         #bgLayer:not([src$="/hearing.webp"]):not([src$="/cafe.webp"]) ~ #charFrame {
           filter: url(#reef-cool);
         }
+        .proofCounter {
+          display: inline-block;
+          white-space: nowrap;
+          padding-bottom: 0.2em;
+          background: linear-gradient(to right, #9ce7e1 var(--proof-fill), #53646c 0)
+            left bottom / 100% 0.18em no-repeat padding-box;
+        }
       </style>`;
     document.body.appendChild(light);
 
     const dialog = document.getElementById("dialog");
     const choices = document.getElementById("choices");
+    // Подчёркиваем долю найденных фактов в готовом заголовке, не ведя второй счётчик.
+    function showProofCounter() {
+      const title = choices.querySelector(".choiceTitle");
+      if (!title || title.querySelector(".proofCounter")) return;
+      const match = /Факты (\d+)\/(\d+)$/.exec(title.textContent);
+      if (!match || Number(match[2]) === 0) return;
+      const counter = document.createElement("span");
+      counter.className = "proofCounter";
+      counter.textContent = match[0];
+      const percent = Math.min(100, 100 * Number(match[1]) / Number(match[2]));
+      counter.style.setProperty("--proof-fill", percent + "%");
+      title.replaceChildren(title.textContent.slice(0, match.index), counter);
+    }
+    new MutationObserver(showProofCounter).observe(choices, { childList: true });
+    showProofCounter();
+
     let touchedDialog = false;
 
     // Стрелки меняют фокус, а выбор по-прежнему подтверждается Enter или пробелом.
