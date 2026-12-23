@@ -60,7 +60,7 @@ progress{width:100%;height:9px;accent-color:#7ad5c9;margin:0 0 20px}button{font:
     sent = false; running = false; result = 0;
     progress.value = 0; send.disabled = false; send.hidden = false; back.hidden = true; back.disabled = false;
     document.body.classList.remove('ready');
-    status.textContent = 'Свободное окно найдено. Отправьте запрос оператору для подтверждения происхождения материалов.';
+    status.textContent = 'Нажмите «Начать передачу», чтобы запросить сверку документов. Когда шкала заполнится, нажмите «Вернуться к команде».';
   });
 
   send.addEventListener('click', () => {
