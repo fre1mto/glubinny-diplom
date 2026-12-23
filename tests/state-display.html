@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<title>Тест показателей расследования</title>
+<h1>Показатели до и после выбора</h1>
+<p>Запустите <code>python -m http.server</code> из корня проекта и откройте
+<code>http://localhost:8000/tests/state-display.html</code>. Игра работает без сохранений.</p>
+<pre id="result" role="status">Идёт проверка…</pre>
+<iframe id="game" title="Расследование: с выбором и без сохранений" style="border:0"></iframe>
+<script>
+const frame = document.querySelector('#game'), result = document.querySelector('#result');
+const pause = ms => new Promise(resolve => setTimeout(resolve, ms));
+function check(ok, message) { if (!ok) throw new Error(message); }
+async function until(condition, message) {
+  const end = performance.now() + 10000;
+  while (!condition()) { check(performance.now() < end, message); await pause(40); }
+}
+async function run(w, h) {
+  frame.width = w;
+  frame.height = h;
+  const query = '?novel=s02&nosave=true&testWidth=' + w;
+  frame.src = '../index.html' + query;
+  await until(() => frame.contentWindow.location.search === query &&
+    frame.contentDocument.querySelector('#textBox')?.textContent.includes('Ника приходит'), 'Не открылась s02');
+  const doc = frame.contentDocument, win = frame.contentWindow;
+  const dialog = doc.querySelector('#dialog'), text = doc.querySelector('#textBox');
+  const buttons = () => [...doc.querySelectorAll('#choices button.choiceBtn')];
+  check(win.innerWidth === w && win.innerHeight === h, 'Неверный размер игрового окна');
+
+  async function readToChoice() {
+    for (let i = 0; i < 20 && !buttons().length; i++) {
+      await pause(450); // Движок защищает диалог от двойного нажатия.
+      const before = text.textContent;
+      dialog.dispatchEvent(new win.KeyboardEvent('keydown', {key:'Enter', bubbles:true}));
+      await until(() => text.textContent !== before || buttons().length, 'Реплика не сменилась');
+    }
+    check(buttons().length, 'Не открылась развилка');
+  }
+  function checkStats(trust, facts) {
+    const headers = doc.querySelectorAll('#choices .choiceTitle');
+    const bars = doc.querySelectorAll('#choices .proofCounter');
+    check(headers.length === 1 && bars.length === 1 && headers[0].contains(bars[0]),
+      'Нужен один заголовок с одной шкалой');
+    const expected = 'Доверие команды ' + trust + '% · Забота о рифе 50% · Факты ' + facts + '/7';
+    check(headers[0].textContent.trim() === expected, 'Неверные подписи или значения: ' + headers[0].textContent);
+    check(bars[0].textContent === 'Факты ' + facts + '/7', 'Неверный текст счётчика');
+    const style = win.getComputedStyle(bars[0]);
+    const stops = style.backgroundImage.startsWith('linear-gradient(')
+      && style.backgroundImage.match(/([\d.]+)%/g);
+    check(stops && Math.abs(parseFloat(stops[0]) - 100 * facts / 7) < 0.01, 'Шкала не отражает число фактов');
+    const rect = bars[0].getBoundingClientRect();
+    check(rect.width > 0 && rect.height > 0 && rect.left >= -1 && rect.right <= w+1 &&
+      rect.top >= -1 && rect.bottom <= h+1, 'Счётчик не помещается в окне');
+  }
+
+  await readToChoice();
+  checkStats(50, 0);
+  const saveFile = buttons().find(b => b.textContent.trim() === 'Сохранить исходный файл вместе со служебной строкой');
+  check(saveFile, 'Нет выбора, сохраняющего исходный файл');
+  saveFile.click();
+  await until(() => text.textContent.includes('На общей карте'), 'Выбор не привёл в s04');
+  await readToChoice();
+  checkStats(53, 1);
+}
+(async () => {
+  for (const [w,h] of [[1366,768], [320,568]]) {
+    try { await run(w,h); }
+    catch (error) { throw new Error(w + '×' + h + ': ' + error.message); }
+  }
+  result.textContent = 'PASS: подписи и шкала после выбора, 1366×768 и 320×568';
+})().catch(error => { result.textContent = 'FAIL: ' + error.message; });
+</script>
+</html>
