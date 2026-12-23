@@ -65,7 +65,14 @@ window.VN_USER = {
       counter.textContent = match[0];
       const percent = Math.min(100, 100 * Number(match[1]) / Number(match[2]));
       counter.style.setProperty("--proof-fill", percent + "%");
-      title.replaceChildren(title.textContent.slice(0, match.index), counter);
+      const prefix = title.textContent.slice(0, match.index);
+      const stats = /^Доверие (\d+%) · Экология (\d+%) · $/.exec(prefix);
+      if (stats) {
+        title.replaceChildren("Доверие команды " + stats[1] + " · Забота о рифе " + stats[2] + " · ", counter);
+        title.title = "Доверие отражает отношения в команде. Забота о рифе показывает, насколько решения учитывают его состояние.";
+      } else {
+        title.replaceChildren(prefix, counter);
+      }
     }
     new MutationObserver(showProofCounter).observe(choices, { childList: true });
     showProofCounter();
