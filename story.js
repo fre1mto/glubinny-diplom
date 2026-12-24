@@ -1,7 +1,7 @@
 window.STORY_TEXT = `
 [meta]
 title = "Глубинный диплом: Эхо прилива"
-projectId = glubinny-diplom-echo-v3-night-egor-23
+projectId = glubinny-diplom-echo-v3-night-egor-24
 startScene = s01
 lang = ru
 mode = debug
@@ -13,7 +13,7 @@ engine.loadsafe = true
 engine.gameSandbox = strict
 aboutEnabled = true
 aboutTitle = "Эхо прилива · расширенная история · 12+"
-aboutText = "Учебная визуальная новелла «Глубинный диплом: Эхо прилива».[br]Автор проекта: Круглов Егор Денисович.[br]Сценарий и иллюстрации подготовлены с помощью ИИ.[br]История о науке, доверии и праве говорить от своего имени.[br][br]111 сцен, 12 локаций, пять концовок. Управление: нажмите на текст или Space; в развилках используйте кнопки. Сохранение автоматическое в этом браузере.[br][br]Движок: Visual Novel Vertical Engine, Ilya Barilo.[br][Движок и документация](https://github.com/IlyaBarilo/vn-vertical-engine)"
+aboutText = "Учебная визуальная новелла «Глубинный диплом: Эхо прилива».[br]Автор проекта: Круглов Егор Денисович.[br]Сценарий и иллюстрации подготовлены с помощью ИИ.[br]История о науке, доверии и праве говорить от своего имени.[br][br]131 сцена, 12 локаций, пять концовок. Управление: нажмите на текст или Space; в развилках используйте кнопки. Сохранение автоматическое в этом браузере.[br][br]Движок: Visual Novel Vertical Engine, Ilya Barilo.[br][Движок и документация](https://github.com/IlyaBarilo/vn-vertical-engine)"
 [bg]
 lab file=assets/backgrounds/lab.webp
 control file=assets/backgrounds/control.webp
@@ -55,9 +55,6 @@ raw = 0
 original = 0
 independent = 0
 chain = 0
-R1 = 0
-R2 = 0
-R3 = 0
 responsibility = 0
 integrity = 1
 witness = 0
@@ -203,12 +200,6 @@ choice "Выгрузить карточку задания с двумя дат�
 end
 
 scene s04
-if R1 == 1
- bg control
- hide all
- "Очное возражение зарегистрировано. Повторная автоматическая форма больше не используется. Теперь можно разобраться с позицией Мирона и собрать независимый протокол."
- goto s13
-end
 bg control
 hide all
 "На общей карте «Сад» занимает маленький зелёный прямоугольник. Это живой участок рифа за наблюдательным стеклом и двенадцать связанных с ним исследовательских аквариумов."
@@ -532,8 +523,10 @@ choice "Вернуться к карте и зарегистрировать о�
  if D < 0
   set D = 0
  end
- set R1 = 1
- goto s04
+ bg control
+ hide all
+ "Очное возражение зарегистрировано. Повторная автоматическая форма больше не используется. Теперь можно разобраться с позицией Мирона и собрать независимый протокол."
+ goto s13
 choice "Продолжить без изменения процедуры"
  set D = D + -2
  if D > 100
@@ -625,7 +618,6 @@ end
 scene desk
 bg control
 hide all
-if first == 0
  "На карте диспетчерской мигают три сообщения. Илья тянется открыть все сразу, но Мирон кладёт поперёк экрана карандаш."
  show miron neutral pos=center focusy=center scale=1
  miron: "До встречи успеешь сходить с кем-нибудь из нас и, может, ещё раз сбегать. Только реши, кто потом покажет с тобой результат комиссии."
@@ -642,20 +634,17 @@ if first == 0
   set first = 3
   goto m_start
  end
-elif nLead > 0 && vLead > 0 || nLead > 0 && mLead > 0 || vLead > 0 && mLead > 0
- "На карте погасла строка предварительной записи в док. В папке два разбора. Илья скрепляет их одной скобой и бежит к остальным."
- if plan == 15
-  goto s15
- else
-  goto s16
- end
-elif first == 1
+
+scene desk_next
+bg control
+hide all
+if first == 1
  "Ника надевает наушники на шею. На экране ещё два непрочитанных сообщения. До закрытия записи на береговую смену шесть минут."
  menu numbered=false title="Осталось время на одно дело"
  choice "Савва · Куда исчезла минута на ленте?"
-  goto v_start
+  goto second_v_start
  choice "Мирон · Почему у нас одно место на судне?"
-  goto m_start
+  goto second_m_start
  choice "Вместо второй проверки успеть в док"
   goto early_dock
  end
@@ -663,9 +652,9 @@ elif first == 2
  "Илья убирает ленту в папку. Савва отмечает свою проверку на карте. До закрытия записи на береговую смену шесть минут."
  menu numbered=false title="Осталось время на одно дело"
  choice "Ника · Откуда на записи двойной щелчок?"
-  goto n_start
+  goto second_n_start
  choice "Мирон · Почему у нас одно место на судне?"
-  goto m_start
+  goto second_m_start
  choice "Вместо второй проверки успеть в док"
   goto early_dock
  end
@@ -673,13 +662,23 @@ else
  "Мирон отдаёт Илье карандаш. На карте горят два сообщения. До закрытия записи на береговую смену шесть минут."
  menu numbered=false title="Осталось время на одно дело"
  choice "Ника · Откуда на записи двойной щелчок?"
-  goto n_start
+  goto second_n_start
  choice "Савва · Куда исчезла минута на ленте?"
-  goto v_start
+  goto second_v_start
  choice "Вместо второй проверки успеть в док"
   goto early_dock
  end
 end
+
+scene desk_done
+bg control
+hide all
+ "На карте погасла строка предварительной записи в док. В папке два разбора. Илья скрепляет их одной скобой и бежит к остальным."
+ if plan == 15
+  goto s15
+ else
+  goto s16
+ end
 
 scene early_dock
 bg dock
@@ -772,7 +771,7 @@ show ilya happy pos=center focusy=center scale=0.9
 ilya: "Я бы послушал."
 "Ника сохраняет обе пробы. Ложечку она заправляет в карман."
 set nLead = 1
-goto desk
+goto desk_next
 
 scene n_tracks
 bg archive
@@ -784,7 +783,7 @@ show nika happy pos=center focusy=center scale=1
 nika: "Я тоже. Зато знаю, с какой стороны стекла искать."
 "Она оставляет в докладе обе дорожки. Теперь их можно включать по одной."
 set nLead = 2
-goto desk
+goto desk_next
 
 scene v_start
 bg lab
@@ -863,7 +862,7 @@ show savva happy pos=center focusy=center scale=1
 savva: "Дай ручку. У меня тут кое-кто за бортом остался."
 "На синем квадрате появляется кит в наушниках. Илья аккуратно вкладывает лист в папку."
 set vLead = 1
-goto desk
+goto desk_next
 
 scene v_demo
 bg classroom
@@ -874,7 +873,7 @@ ilya: "Если я опять начну читать цифры с линии, 
 show savva happy pos=center focusy=center scale=1
 savva: "Ты за кафедрой будешь. Придётся кидаться ластиком."
 set vLead = 2
-goto desk
+goto desk_next
 
 scene m_start
 bg corridor
@@ -952,7 +951,7 @@ show ilya happy pos=center focusy=center scale=0.9
 ilya: "Если покажешь, как я насчитал девять. Иначе никто не поймёт, зачем она."
 "Мирон передвигает последний узелок обратно."
 set mLead = 1
-goto desk
+goto desk_next
 
 scene m_private
 bg corridor
@@ -964,7 +963,277 @@ show miron neutral pos=center focusy=center scale=1
 miron: "У меня с тобой такая же беда. Давай до утра каждый со своей тетрадкой."
 "Илья записывает первую мысль. Отмечать время каждого подхода, чтобы потом можно было найти спорную секунду."
 set mLead = 2
-goto desk
+goto desk_next
+
+scene second_n_start
+bg observatory
+hide all
+"Ника протягивает Илье один наушник. На экране бежит запись вчерашнего погружения камеры к рифу. В тот миг, когда в кадр входит первая ветка, в ухе дважды щёлкает."
+show nika happy pos=center focusy=center scale=1
+nika: "Я этот кусок поставила в начало доклада. У меня с него все на первой парте вздрагивают."
+show ilya neutral pos=center focusy=center scale=0.9
+ilya: "Дай ещё раз. Между щелчками там кто-то носом шмыгнул."
+"Ника отматывает запись. Оба на всякий случай задерживают дыхание."
+menu numbered=false title="Откуда взялся двойной щелчок?"
+choice "Послушать дорожки по отдельности"
+ goto second_n_audio
+choice "Встать туда, откуда Ника управляла камерой"
+ goto second_n_rail
+end
+
+scene second_n_audio
+bg observatory
+hide all
+"В записи с гидрофона Илья с трудом различает тихий шорох. Зато на второй дорожке, куда пишутся голосовые заметки у пульта, слышны оба щелчка и очень отчётливое «ой»."
+show nika neutral pos=center focusy=center scale=1
+nika: "Вот это точно я. А за что я тогда извинилась?"
+show ilya happy pos=center focusy=center scale=0.9
+ilya: "Ты часто извиняешься перед вещами?"
+show nika happy pos=center focusy=center scale=1
+nika: "Перед этим пультом мы с первого курса на вы."
+menu numbered=false title="Как продолжить проверку?"
+choice "Попросить Нику повторить вчерашние движения"
+ goto second_n_rail
+choice "Сверить момент щелчка с другими погружениями"
+ goto second_n_log
+end
+
+scene second_n_rail
+bg observatory
+hide all
+"Ника тянется через поручень к дальней кнопке. Что-то звякает. На бегунке молнии у неё висит крошечная чайная ложка с кривой ручкой."
+show nika happy pos=center focusy=center scale=1
+nika: "Это я в школе на труде сделала. Должен был получиться половник. Кончилась проволока."
+show ilya happy pos=center focusy=center scale=0.9
+ilya: "А на куртку зачем?"
+show nika neutral pos=center focusy=center scale=1
+nika: "Попробуй ухватиться за молнию в наших перчатках."
+"Ложка качается над поручнем. Илья слышал только один удар."
+menu numbered=false title="Что проверить?"
+choice "Придержать ложку и повторить движение"
+ goto second_n_clasp
+choice "Выяснить, слышен ли стук в других записях"
+ goto second_n_log
+end
+
+scene second_n_log
+bg archive
+hide all
+"Они находят ещё три погружения. В одном щёлкает до появления рифа, в другом после. В третьем на месте щелчка Ника громко просит подвинуть стул."
+show nika happy pos=center focusy=center scale=1
+nika: "Я думала, мы там в полной тишине работаем."
+"Ника наклоняется к столу. Застёжка куртки стукается о край. Илья снимает наушники. До обсерватории и обратно они ещё успеют сбегать."
+menu numbered=false title="До встречи с остальными осталось несколько минут"
+choice "Вернуться к пульту и проверить застёжку куртки"
+ goto second_n_clasp
+choice "Сохранить отрывок с каждого микрофона отдельно"
+ goto second_n_tracks
+end
+
+scene second_n_clasp
+bg observatory
+hide all
+"Илья придерживает пальцем проволочную ложечку на молнии Ники. Ника тянется к кнопке. Тишина."
+"Он отпускает ложечку. На этот раз хорошо видно, как она ударяется о поручень, отскакивает и задевает его ещё раз, когда Ника убирает руку."
+show nika serious pos=center focusy=center scale=1
+nika: "И вот с этим я собралась открывать доклад по биоакустике."
+show ilya happy pos=center focusy=center scale=0.9
+ilya: "Я бы послушал."
+"Ника сохраняет обе пробы. Ложечку она заправляет в карман."
+set nLead = 1
+goto desk_done
+
+scene second_n_tracks
+bg archive
+hide all
+"Ника подписывает два отрывка. «Под водой». «У пульта». На первом щелчков нет. На втором они заглушают половину голосовой заметки."
+show ilya neutral pos=center focusy=center scale=0.9
+ilya: "Жаль, я уже хотел узнать, что там стучит."
+show nika happy pos=center focusy=center scale=1
+nika: "Я тоже. Зато знаю, с какой стороны стекла искать."
+"Она оставляет в докладе обе дорожки. Теперь их можно включать по одной."
+set nLead = 2
+goto desk_done
+
+scene second_v_start
+bg lab
+hide all
+"Савва придерживает локтем узкую полоску бумаги. Один конец уже свернулся в трубочку и сползает со стола. Илья успевает поймать его у самого пола."
+show savva happy pos=center focusy=center scale=1
+savva: "Держи крепче. У тебя в руках вчерашний вечер."
+"Самописец каждую минуту печатает температуру воды. Илья ведёт ногтем по ленте. Восемнадцать сорок одна. Восемнадцать сорок три."
+show ilya neutral pos=center focusy=center scale=0.9
+ilya: "А куда ты дел сорок вторую?"
+show savva serious pos=center focusy=center scale=1
+savva: "Я бы и сам хотел знать. На твоём графике она есть."
+menu numbered=false title="Где искать пропущенную минуту?"
+choice "Развернуть ленту изнанкой вверх"
+ goto second_v_spool
+choice "Открыть на планшете вчерашний график"
+ goto second_v_plot
+end
+
+scene second_v_spool
+bg lab
+hide all
+"Под пальцем хрустит скотч. На стыке двух полосок нарисован крошечный кит в наушниках."
+show ilya happy pos=center focusy=center scale=0.9
+ilya: "Это ещё что за вид?"
+show savva happy pos=center focusy=center scale=1
+savva: "Кит обыкновенный. Я в первый месяц тут один вечерами сидел. Рисовал по киту на каждом новом рулоне. На выпускном будет с дипломом."
+"Савва поворачивает ленту к лампе. Сквозь бумагу проступает красная полоса. Здесь закончился старый рулон."
+show savva neutral pos=center focusy=center scale=1
+savva: "Точно. Вчера заело защёлку. Пока я её открывал, самописец пропустил отсчёт."
+menu numbered=false title="Что взять на защиту?"
+choice "Сделать наглядную копию ленты"
+ goto second_v_mount
+choice "Проверить, откуда взялась лишняя точка на экране"
+ goto second_v_plot
+end
+
+scene second_v_plot
+bg lab
+hide all
+"В журнале самописца напротив 18:42 стоит «Замена рулона». Илья открывает таблицу, из которой строил график. Ячейка пустая."
+show ilya serious pos=center focusy=center scale=0.9
+ilya: "Погоди. Я же сам выбрал эту настройку. «Соединять соседние точки». На маленьком экране всё время казалось, что линия плохо пропечаталась."
+show savva neutral pos=center focusy=center scale=1
+savva: "И сколько градусов у тебя получилось?"
+"Илья подносит планшет к носу. Двадцать два с половиной. Ещё минуту назад он бы спокойно назвал это число вслух."
+menu numbered=false title="Как показать разницу?"
+choice "Положить распечатку рядом с бумажной лентой"
+ goto second_v_mount
+choice "Проверить настройку на выдуманных числах"
+ goto second_v_trial
+end
+
+scene second_v_trial
+bg classroom
+hide all
+"На учебном планшете Савва вводит единицу и девятку. Между ними оставляет пустую клетку. Илья включает знакомую настройку."
+show savva happy pos=center focusy=center scale=1
+savva: "Получили пятёрку. За всю учёбу у меня это самая лёгкая."
+show ilya happy pos=center focusy=center scale=0.9
+ilya: "Поменяй девятку на семёрку."
+show savva happy pos=center focusy=center scale=1
+savva: "Зачем ты испортил мне средний балл?"
+menu numbered=false title="Что пригодится утром?"
+choice "Сохранить пример, чтобы комиссия сама меняла числа"
+ goto second_v_demo
+choice "Вернуться к ленте и показать, где прервалась запись"
+ goto second_v_mount
+end
+
+scene second_v_mount
+bg lab
+hide all
+"Илья снимает копию ленты. На ней он раздвигает края склейки на одну клетку и подкладывает под просвет синюю бумагу. Сверху крепит распечатку графика. Линия пересекает синий квадрат."
+show savva happy pos=center focusy=center scale=1
+savva: "Дай ручку. У меня тут кое-кто за бортом остался."
+"На синем квадрате появляется кит в наушниках. Илья аккуратно вкладывает лист в папку."
+set vLead = 1
+goto desk_done
+
+scene second_v_demo
+bg classroom
+hide all
+"Савва стирает всё, кроме трёх клеток, и увеличивает их на весь экран. Над ними Илья пишет «Учебный пример». График температуры он оставляет на соседней вкладке."
+show ilya happy pos=center focusy=center scale=0.9
+ilya: "Если я опять начну читать цифры с линии, пни меня под столом."
+show savva happy pos=center focusy=center scale=1
+savva: "Ты за кафедрой будешь. Придётся кидаться ластиком."
+set vLead = 2
+goto desk_done
+
+scene second_m_start
+bg corridor
+hide all
+"Мирон прикладывает свой телефон к телефону Ильи. На обоих экранах крупно горит «Место № 14». Даже рисунок койки одинаковый."
+show ilya happy pos=center focusy=center scale=0.9
+ilya: "Слушай, а ты во сне разговариваешь?"
+show miron happy pos=center focusy=center scale=1
+miron: "Если ты сейчас предложишь спать по очереди, я первый."
+"Илья увеличивает мелкий шрифт. Номера заявок у них разные. Четырнадцать — номер единственной студенческой койки на судне. Кому она достанется, решат после защиты."
+"Мирон прячет телефон. На его запястье болтается зелёный шнурок с узелками."
+menu numbered=false title="Место № 14"
+choice "Узнать, что придётся делать на судне"
+ goto second_m_watch
+choice "Спросить Мирона, зачем ему шнурок"
+ goto second_m_cord
+end
+
+scene second_m_watch
+bg control
+hide all
+"Илья находит расписание прошлой экспедиции. Против четырнадцатой койки с четырёх до восьми утра стоит одно слово. «Счёт»."
+show ilya happy pos=center focusy=center scale=0.9
+ilya: "Я в четыре утра даже носки с первого раза сосчитать не могу."
+show miron neutral pos=center focusy=center scale=1
+miron: "Надо отмечать, сколько раз за час рыба подходит к пробной кормушке. Я тренировался на наших записях. На восьмой минуте обязательно кто-нибудь звонит."
+"Внизу страницы есть вопрос для кандидата. «Как вы проверите свой счёт?» Илья уже придумал ответ. Интересно, что придумал Мирон."
+menu numbered=false title="Конкурсный вопрос"
+choice "Узнать, как Мирон держит счёт"
+ goto second_m_cord
+choice "Сохранить свою идею для защиты"
+ goto second_m_private
+end
+
+scene second_m_cord
+bg corridor
+hide all
+"Мирон стягивает с руки шнурок. На нём десять тугих узелков. Каждый можно сдвинуть большим пальцем."
+show miron neutral pos=center focusy=center scale=1
+miron: "Мама так мальков в питомнике считала. Одной рукой держишь сачок, второй двигаешь узелки. Я в детстве думал, ей за каждую десятку выдают новый браслет."
+show ilya happy pos=center focusy=center scale=0.9
+ilya: "И сколько ты у неё выпросил?"
+show miron happy pos=center focusy=center scale=1
+miron: "Пакет. Один до сих пор у меня. В рейсе надо считать подходы рыб к кормушке. Хочу показать, как это делается в мокрых перчатках."
+menu numbered=false title="До защиты ещё есть время"
+choice "Предложить Мирону состязание на одной записи"
+ goto second_m_test
+choice "Готовиться к конкурсу порознь"
+ goto second_m_private
+end
+
+scene second_m_test
+bg lab
+hide all
+"На минутной записи у кормушки толкутся серебристые рыбки. Илья отмечает каждое появление нажатием на экран. У Мирона в кулаке тихонько скрипит шнурок."
+show ilya neutral pos=center focusy=center scale=0.9
+ilya: "Девять."
+show miron serious pos=center focusy=center scale=1
+miron: "Восемь. Ты эту полосатую два раза посчитал. У неё хвост за краем кадра остался."
+"Илья отматывает запись. Рыбка пятится, едва исчезает из виду и тут же возвращается. Хороший вопрос для соперника. Особенно если задать его при комиссии."
+menu numbered=false title="Когда считается новый подход?"
+choice "Сейчас договориться о правиле и пересчитать"
+ goto second_m_together
+choice "Подготовить собственный ответ к утру"
+ goto second_m_private
+end
+
+scene second_m_together
+bg lab
+hide all
+"Они проводят на экране черту. Следующий подход засчитывают, только когда рыба успела целиком отплыть за неё. На повторе у обоих восемь."
+show miron neutral pos=center focusy=center scale=1
+miron: "Я бы один до этой черты не додумался. Можно мне завтра её показать?"
+show ilya happy pos=center focusy=center scale=0.9
+ilya: "Если покажешь, как я насчитал девять. Иначе никто не поймёт, зачем она."
+"Мирон передвигает последний узелок обратно."
+set mLead = 1
+goto desk_done
+
+scene second_m_private
+bg corridor
+hide all
+"Илья закрывает блокнот. На чистом листе он собирается набросать собственный способ проверки."
+show ilya neutral pos=center focusy=center scale=0.9
+ilya: "Мирон, можно я хоть к конкурсу сам подготовлюсь? Когда ты первым что-то предлагаешь, я потом полвечера думаю, как бы тебя обойти."
+show miron neutral pos=center focusy=center scale=1
+miron: "У меня с тобой такая же беда. Давай до утра каждый со своей тетрадкой."
+"Илья записывает первую мысль. Отмечать время каждого подхода, чтобы потом можно было найти спорную секунду."
+set mLead = 2
+goto desk_done
 
 scene s15
 bg cafe
@@ -1237,12 +1506,6 @@ nika: "Оставь это. Сейчас есть возможность сна�
 goto s22
 
 scene s22
-if R2 == 1
- bg control
- hide all
- "Повторная репетиция с прежним итогом отменена. Агата передаёт документы для очного разбора. Новые действия начнутся с независимого опыта и согласия участников."
- goto s31
-end
 bg control
 hide all
 "Агата разливает чай, не спрашивая, почему её подняли среди ночи. Она слушает запись с голосом Ильи дважды. На втором прослушивании закрывает глаза."
@@ -1574,8 +1837,10 @@ choice "Вернуться к плану и потребовать очного 
  if D < 0
   set D = 0
  end
- set R2 = 1
- goto s22
+ bg control
+ hide all
+ "Повторная репетиция с прежним итогом отменена. Агата передаёт документы для очного разбора. Новые действия начнутся с независимого опыта и согласия участников."
+ goto s31
 choice "Сохранить предложение и сначала разобраться со своей ролью"
  set D = D + -2
  if D > 100
@@ -2492,12 +2757,6 @@ nika: "А я думаю, что мне будет проще спорить, к�
 goto s45
 
 scene s45
-if R3 == 1
- bg cafe
- hide all
- "Электронный пакет с единственным уполномоченным докладчиком снят. Секретарь подтвердила другой порядок: живые ответы и отдельные подписи. Повторная отправка прежней версии закрыта."
- goto s48
-end
 bg cafe
 hide all
 "08:12. В кафе открыли раздачу. Илья проснулся с прямоугольным следом папки на щеке. Ника двигает к нему завтрак, который он сам не додумался взять."
@@ -2600,9 +2859,11 @@ choice "Вернуться к подготовке и сменить поряд�
  if D < 0
   set D = 0
  end
- set R3 = 1
  set consent = 1
- goto s45
+ bg cafe
+ hide all
+ "Электронный пакет с единственным уполномоченным докладчиком снят. Секретарь подтвердила другой порядок: живые ответы и отдельные подписи. Повторная отправка прежней версии закрыта."
+ goto s48
 end
 
 scene s48
@@ -3014,42 +3275,7 @@ else
 "Береговой пакет не использован. Материалы рассматриваются по локальным копиям и свидетельствам."
 end
 "Итог: доверие {D}%, экологическая ответственность {E}%, подтверждённые факты {proof}/7."
-menu numbered=false title="Спасибо за прохождение"
-choice "Сыграть заново"
- set D = 50
- set E = 50
- set proof = 0
- set voice = 0
- set stamp = 0
- set lag = 0
- set raw = 0
- set original = 0
- set independent = 0
- set chain = 0
- set R1 = 0
- set R2 = 0
- set R3 = 0
- set responsibility = 0
- set integrity = 1
- set witness = 0
- set consent = 0
- set owner = 0
- set stewardship = 0
- set request = 1
- set archive = 0
- set chance = 60
- set roll = 0
- set exhibit = 0
- set plan = 0
- set first = 0
- set nLead = 0
- set vLead = 0
- set mLead = 0
- set early = 0
- set shorePlan = 0
- set talk = 0
- goto s01
-end
+"Спасибо за прохождение! Чтобы начать заново, нажмите 🔄 в панели управления."
 
 scene good_end
 bg observatory
@@ -3076,42 +3302,7 @@ else
 "Береговой пакет не использован. Материалы рассматриваются по локальным копиям и свидетельствам."
 end
 "Итог: доверие {D}%, экологическая ответственность {E}%, подтверждённые факты {proof}/7."
-menu numbered=false title="Спасибо за прохождение"
-choice "Сыграть заново"
- set D = 50
- set E = 50
- set proof = 0
- set voice = 0
- set stamp = 0
- set lag = 0
- set raw = 0
- set original = 0
- set independent = 0
- set chain = 0
- set R1 = 0
- set R2 = 0
- set R3 = 0
- set responsibility = 0
- set integrity = 1
- set witness = 0
- set consent = 0
- set owner = 0
- set stewardship = 0
- set request = 1
- set archive = 0
- set chance = 60
- set roll = 0
- set exhibit = 0
- set plan = 0
- set first = 0
- set nLead = 0
- set vLead = 0
- set mLead = 0
- set early = 0
- set shorePlan = 0
- set talk = 0
- goto s01
-end
+"Спасибо за прохождение! Чтобы начать заново, нажмите 🔄 в панели управления."
 
 scene neutral_end
 bg dock
@@ -3135,42 +3326,7 @@ else
 "Береговой пакет не использован. Материалы рассматриваются по локальным копиям и свидетельствам."
 end
 "Итог: доверие {D}%, экологическая ответственность {E}%, подтверждённые факты {proof}/7."
-menu numbered=false title="Спасибо за прохождение"
-choice "Сыграть заново"
- set D = 50
- set E = 50
- set proof = 0
- set voice = 0
- set stamp = 0
- set lag = 0
- set raw = 0
- set original = 0
- set independent = 0
- set chain = 0
- set R1 = 0
- set R2 = 0
- set R3 = 0
- set responsibility = 0
- set integrity = 1
- set witness = 0
- set consent = 0
- set owner = 0
- set stewardship = 0
- set request = 1
- set archive = 0
- set chance = 60
- set roll = 0
- set exhibit = 0
- set plan = 0
- set first = 0
- set nLead = 0
- set vLead = 0
- set mLead = 0
- set early = 0
- set shorePlan = 0
- set talk = 0
- goto s01
-end
+"Спасибо за прохождение! Чтобы начать заново, нажмите 🔄 в панели управления."
 
 scene bad_end
 bg dorm
@@ -3191,42 +3347,7 @@ else
 "Береговой пакет не использован. Материалы рассматриваются по локальным копиям и свидетельствам."
 end
 "Итог: доверие {D}%, экологическая ответственность {E}%, подтверждённые факты {proof}/7."
-menu numbered=false title="Спасибо за прохождение"
-choice "Сыграть заново"
- set D = 50
- set E = 50
- set proof = 0
- set voice = 0
- set stamp = 0
- set lag = 0
- set raw = 0
- set original = 0
- set independent = 0
- set chain = 0
- set R1 = 0
- set R2 = 0
- set R3 = 0
- set responsibility = 0
- set integrity = 1
- set witness = 0
- set consent = 0
- set owner = 0
- set stewardship = 0
- set request = 1
- set archive = 0
- set chance = 60
- set roll = 0
- set exhibit = 0
- set plan = 0
- set first = 0
- set nLead = 0
- set vLead = 0
- set mLead = 0
- set early = 0
- set shorePlan = 0
- set talk = 0
- goto s01
-end
+"Спасибо за прохождение! Чтобы начать заново, нажмите 🔄 в панели управления."
 
 scene collective_end
 bg cafe
@@ -3250,40 +3371,5 @@ else
 "Береговой пакет не использован. Материалы рассматриваются по локальным копиям и свидетельствам."
 end
 "Итог: доверие {D}%, экологическая ответственность {E}%, подтверждённые факты {proof}/7."
-menu numbered=false title="Спасибо за прохождение"
-choice "Сыграть заново"
- set D = 50
- set E = 50
- set proof = 0
- set voice = 0
- set stamp = 0
- set lag = 0
- set raw = 0
- set original = 0
- set independent = 0
- set chain = 0
- set R1 = 0
- set R2 = 0
- set R3 = 0
- set responsibility = 0
- set integrity = 1
- set witness = 0
- set consent = 0
- set owner = 0
- set stewardship = 0
- set request = 1
- set archive = 0
- set chance = 60
- set roll = 0
- set exhibit = 0
- set plan = 0
- set first = 0
- set nLead = 0
- set vLead = 0
- set mLead = 0
- set early = 0
- set shorePlan = 0
- set talk = 0
- goto s01
-end
+"Спасибо за прохождение! Чтобы начать заново, нажмите 🔄 в панели управления."
 `;

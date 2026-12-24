@@ -50,27 +50,9 @@ test('Береговой финал требует свидетельства, �
   assert.equal(decision(vote, { ...shore, D: 29 }), 'bad_end');
 });
 
-test('Каждая из пяти концовок сбрасывает состояние и возвращает к началу', () => {
-  for (const id of endings) {
-    const scene = story.scenes.find(s => s.id === id);
-    assert.ok(scene, id);
-    const menu = scene.actions.at(-1);
-    assert.equal(menu.type, 'choice', id);
-    const restart = menu.choices.find(c => c.text === 'Сыграть заново');
-    assert.ok(restart, id + ': нет кнопки повтора');
-    const actions = restart.actions;
-    assert.equal(actions.at(-1).type, 'goto', id);
-    assert.equal(actions.at(-1).target, story.meta.start, id);
-    // Начинаем с заведомо других значений, чтобы поймать пропущенный сброс.
-    // mode добавляется движком и описывает режим запуска, а не прогресс игрока.
-    const { mode, ...initial } = story.vars;
-    const state = Object.fromEntries(Object.entries(initial).map(([k, v]) => [k, v + 1]));
-    for (const step of actions.slice(0, -1)) {
-      if (step.type !== 'set') continue;
-      const match = /^(\w+)\s*=\s*(.+)$/.exec(step.expression);
-      assert.ok(match, step.expression);
-      state[match[1]] = context.VNExpression.evaluate(match[2], state);
-    }
-    assert.deepEqual(state, initial, id + ': осталось состояние предыдущей игры');
-  }
+test('Граф без циклов, пять финалов завершают прохождение', () => {
+  assert.deepEqual(graph.findCyclesSCC(story), []);
+  const { adj } = graph.buildAdjacency(story);
+  const terminals = story.scenes.filter(s => !adj[s.id]?.length).map(s => s.id);
+  assert.deepEqual([...terminals].sort(), [...endings].sort());
 });
