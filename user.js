@@ -42,6 +42,23 @@ window.VN_USER = {
         #bgLayer:not([src$="/hearing.webp"]):not([src$="/cafe.webp"]) ~ #charFrame {
           filter: url(#reef-cool);
         }
+        #textBox.endingResult {
+          white-space: normal;
+          border-inline-start: 0.18em solid #e5b978;
+          padding-inline-start: 0.7em;
+        }
+        .endingResultTitle {
+          display: block;
+          color: #e5b978;
+          font-weight: 700;
+        }
+        .endingResultMetric {
+          display: block;
+          margin-top: 0.35em;
+          padding-bottom: 0.3em;
+          background: linear-gradient(to right, #9ce7e1 var(--result-fill), #53646c 0)
+            left bottom / 100% 0.18em no-repeat;
+        }
         .proofCounter {
           display: inline-block;
           white-space: nowrap;
@@ -76,6 +93,32 @@ window.VN_USER = {
     }
     new MutationObserver(showProofCounter).observe(choices, { childList: true });
     showProofCounter();
+
+    // В финале показываем три шкалы по значениям из самой итоговой реплики.
+    // Данные сюжета и условия концовок не меняются.
+    const endingText = document.getElementById("textBox");
+    function showEndingResult() {
+      const match = /^(Итог:) (доверие (\d+)%), (экологическая ответственность (\d+)%), (подтверждённые факты (\d+)\/(\d+))\.$/.exec(endingText.textContent);
+      const isResult = Boolean(match && Number(match[8]) > 0);
+      endingText.classList.toggle("endingResult", isResult);
+      if (!isResult || endingText.querySelector(".endingResultTitle")) return;
+      const title = document.createElement("span");
+      title.className = "endingResultTitle";
+      title.textContent = match[1];
+      function metric(label, value, max, punctuation) {
+        const row = document.createElement("span");
+        row.className = "endingResultMetric";
+        row.textContent = label + punctuation;
+        row.style.setProperty("--result-fill", Math.min(100, 100 * value / max) + "%");
+        return row;
+      }
+      endingText.replaceChildren(title, " ",
+        metric(match[2], Number(match[3]), 100, ","), " ",
+        metric(match[4], Number(match[5]), 100, ","), " ",
+        metric(match[6], Number(match[7]), Number(match[8]), "."));
+    }
+    new MutationObserver(showEndingResult).observe(endingText, { childList: true });
+    showEndingResult();
 
     let touchedDialog = false;
 
